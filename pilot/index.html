@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Help test Bloodlines</title><meta name="description" content="Try three short parts of the Heme/Onc site and say how each one went.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F2F9;--ink:#1D2340;--mut:#4A5170;--line:#B9C1D6;--heme:#9B1D3A;--vio:#362C6E;--gold:#F2B632;--disp:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Source Sans 3",system-ui,sans-serif}
+header{background:var(--heme);color:#fff;padding:14px 20px}header div{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;font-weight:600}
+main{max-width:680px;margin:0 auto;padding:34px 20px 70px}
+h1{font:800 clamp(2rem,7vw,2.8rem)/1.05 var(--disp);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}h1:focus{outline:0}
+p{margin:0 0 16px}.mut{color:var(--mut);font-size:1rem}
+fieldset{border:0;padding:0;margin:28px 0 0}legend,.lab{font:700 1.2rem/1.25 var(--disp);padding:0;margin:0 0 10px;display:block}
+.o{display:flex;flex-wrap:wrap;gap:8px}.o label{position:relative;cursor:pointer}.o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.o span{display:flex;align-items:center;min-height:48px;padding:8px 18px;background:#fff;border:2px solid var(--line);border-radius:14px}
+.o label:hover span{border-color:var(--vio)}.o input:checked+span{background:var(--vio);border-color:var(--vio);color:#fff;font-weight:600}
+.o input:checked+span::before{content:"\2713";margin-right:8px}
+.o input:focus-visible+span,:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.col{flex-direction:column}
+textarea{width:100%;min-height:92px;font:inherit;color:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;resize:vertical}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border:0;border-radius:999px;background:var(--heme);color:#fff;font:700 1.15rem/1.2 var(--disp);text-decoration:none;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:32px}
+.lnk{background:none;border:0;padding:12px 0;font:inherit;color:var(--mut);text-decoration:underline;cursor:pointer}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0}.games a{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;color:inherit;text-decoration:none}.games a:hover{border-color:var(--heme)}
+.games b{display:block;font:700 1.25rem/1.15 var(--disp);margin-bottom:4px}.games span{color:var(--mut)}
+[hidden]{display:none!important}
+#need{color:var(--ink);font-weight:600;margin:16px 0 0}#need:empty{display:none}
+@media(max-width:520px){main{padding-top:26px}.games{grid-template-columns:1fr}.go{width:100%}}
+</style></head><body><header><div><span>Bloodlines pilot</span><span id="where"></span></div></header><main id="m"></main>
+<noscript><p style="padding:20px">This page needs JavaScript turned on.</p></noscript>
+<script>
+/* Pilot for the M1s (Caleb, Dec 23, 2026). Unlisted: no page links here. One row per finished screen in Supabase table
+   pilot_feedback (Wide Net project), so a tester who quits halfway still counts. Random id, no names or emails.
+   src/pilot-bar.js puts "Give feedback" in the top bar of Bloodlines while a part is open. Read results: tools/pilot.sql. */
+(function(){
+const U='https://cxooszmbqabouhlgtmmk.supabase.co/rest/v1/pilot_feedback',K='sb_publishable_rrvOvF_953x8g--mlIEYIw_dlRi9BUE',PILOT='heme-2026-12';
+let mem={};const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return mem[k]||null}},wr=(k,v)=>{mem[k]=v;try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const uuid=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16));
+let S=rd('hub-pilot');if(!S||S.p!==PILOT||!S.id)S={p:PILOT,id:uuid(),at:'start',done:[]};
+if(/[?&]ev=1\b/.test(location.search))S.ev=1;
+const TEST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!S.ev; // local copies never send unless opened with ?ev=1
+const save=()=>wr('hub-pilot',S);
+const dev=/iPad|Tablet/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)?'tablet':/Mobi|Android|iPhone/i.test(navigator.userAgent)?'phone':'computer';
+const B='../bloodlines/';
+const PARTS={
+ lesson:{n:1,h:'Do one lesson',p:'Go through “What anemia is and how to work it up.” It is ten short screens. Stop whenever you would normally stop.',b:'Open the lesson',u:B+'#/learn/anemia-intro'},
+ game:{n:2,h:'Play one game',p:'Pick whichever one looks good to you. One chapter or one patient is plenty.',games:[['Red cell','Leave the marrow and survive the trip.','redcell','#p=redcell'],['Stem cell','See what goes wrong at the root of the family tree.','stemcell','#p=stemcell'],['Clot or bleed','Keep a patient between clotting and bleeding.','balance','#m=balance'],['Consult','Work up a patient on a small lab budget.','consult','#m=consult']]},
+ quick:{n:3,h:'Try a quick check',p:'These are fast questions on the anemia lesson you just saw. Do ten or so, or stop when you have had enough.',b:'Start the questions',u:B+'#/quick?t=anemia-intro&go=1'}};
+const T=(k,q,ph)=>({k,q,text:1,ph:ph||''}),Q=(k,q,o,x)=>Object.assign({k,q,o},x||{});
+const ASK={
+ start:[Q('type','Which sounds most like you when you study?',['I want to really learn it','I already have my resources and want a different angle','I want something light when I am tired','I mostly cram before the exam'],{col:1})],
+ lesson:[Q('reading','How was the amount of reading?',['Too little','About right','Too much']),Q('follow','You have not had this lecture yet. Could you follow it?',['Yes','Mostly','Not really']),Q('finish','Did you get to the end?',['Yes','No, I stopped']),T('stuck','What slowed you down or made you want to stop?','Anything confusing, boring or annoying')],
+ game:[Q('knew','Did you know what to do?',['Right away','After a minute','Never really']),Q('reading','How was the amount of reading?',['Too little','About right','Too much']),Q('learned','Did it teach you something, or was it just a game?',['Taught me something','A little','Just a game']),Q('again','Would you play another one?',['Yes','Maybe','No']),T('stuck','What was the best or worst part?')],
+ quick:[Q('hard','How hard were the questions?',['Too easy','About right','Too hard']),Q('why','When you missed one, did the explanation help?',['Yes','Sort of','No','I did not miss any']),Q('again','Would you do another round?',['Yes','Maybe','No']),T('stuck','Anything confusing about the questions or pictures?')],
+ end:[Q('use','During Heme/Onc, would you open this on your own?',['Yes, most weeks','Once or twice','Probably not']),Q('most','Which part would you use most?',['Lessons','Games','Quick check','None of them']),Q('look','How does the site look?',['Finished','Almost there','Rough']),T('change','If you could change one thing, what would it be?'),T('wrong','Did anything look wrong or broken?','A mistake in the content, a button that did not work')]};
+const H={lesson:['How was the lesson?'],game:['How was the game?'],quick:['How was the quick check?'],end:['Last few questions','Thinking about the whole site.']};
+const NEXT={start:'lesson',lesson:'game',game:'quick',quick:'end',end:'thanks'};
+const m=document.getElementById('m'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let busy=false;
+async function flush(){ if(busy)return;busy=true;
+  try{for(;;){const q=rd('hub-pilot-q')||[];if(!q.length)break;
+    if(!TEST){const r=await fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(q[0])});if(!r.ok)throw r.status}
+    const now=rd('hub-pilot-q')||[];now.shift();wr('hub-pilot-q',now.length?now:null)}}catch(e){}
+  busy=false;note()}
+function send(step,answers,secs){const q=rd('hub-pilot-q')||[];q.push({pilot:PILOT,tester:S.id,step,answers,secs:secs==null?null:Math.min(86400,Math.max(0,Math.round(secs))),device:dev});wr('hub-pilot-q',q);return flush()}
+function note(){const n=document.getElementById('sent');if(!n)return;const left=(rd('hub-pilot-q')||[]).length;
+  n.textContent=left?'Your answers have not gone through yet. Check your connection, then tap Try again.':'Your answers are in.';document.getElementById('retry').hidden=!left}
+const steps={thanks:'Done',start:'',end:'Last questions'};
+function show(html,focus){document.getElementById('where').textContent=PARTS[S.at]?'Part '+PARTS[S.at].n+' of 3':steps[S.at]||'';m.innerHTML=html;scrollTo(0,0);if(focus){const h=m.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}}
+const field=x=>x.text?`<div style="margin-top:28px"><label class="lab" for="f-${x.k}">${x.q}</label><textarea id="f-${x.k}" name="${x.k}" maxlength="1200" placeholder="${x.ph}"></textarea></div>`
+ :`<fieldset><legend>${x.q}</legend><div class="o${x.col?' col':''}">${x.o.map(o=>`<label><input type="radio" name="${x.k}" value="${esc(o)}"><span>${o}</span></label>`).join('')}</div></fieldset>`;
+function form(step,head,btn,extra){show(`${head}<form id="f">${ASK[step].map(field).join('')}<p id="need" role="status"></p><div class="row"><button class="go">${btn}</button>${extra||''}</div></form>`,true);
+  const f=document.getElementById('f'),d=(S.draft||{})[step]||{};
+  ASK[step].forEach(x=>{if(d[x.k]==null)return;if(x.text)f.elements[x.k].value=d[x.k];else f.querySelectorAll(`[name="${x.k}"]`).forEach(r=>r.checked=r.value===d[x.k])});
+  const read=()=>{const a={};ASK[step].forEach(x=>{const v=(f.elements[x.k].value||'').trim();if(v)a[x.k]=v});return a};
+  f.oninput=()=>{S.draft=Object.assign({},S.draft,{[step]:read()});save()};
+  f.onsubmit=e=>{e.preventDefault();const a=read();
+    if(ASK[step].some(x=>!x.text&&!a[x.k])&&!f.dataset.ok){f.dataset.ok=1;document.getElementById('need').textContent=step==='start'?'Pick the closest one, or tap the button again to skip it.':'You left one blank. Tap the button again to skip it.';return}
+    if(PARTS[step]){Object.assign(a,seen(step))}
+    const secs=PARTS[step]&&S.t0?((S.t1||Date.now())-S.t0)/1000:null;next(step,a,secs)}}
+/* what the site itself already saved, so "did you finish" does not rest on memory */
+function seen(step){const o={};try{if(step==='lesson'){const l=(rd('ho-learned')||{})['anemia-intro'],p=(rd('ho-step')||{})['anemia-intro'];o._site=l?'finished':p?'stopped at screen '+(p.i+1):'not started'}if(step==='game'&&S.game)o.game=S.game;if(S.left)o._last=S.left}catch(e){}return o}
+function next(step,a,secs){if(S.draft)delete S.draft[step];S.done.push(step);S.at=NEXT[step];S.open=false;S.t0=S.t1=S.left=S.game=null;save();send(step,a,secs);render()}
+function render(){const s=S.at,P=PARTS[s];
+  if(s==='start')return form('start',`<h1>Help test the Heme/Onc site</h1><p>You will try three short parts of it: a lesson, a game and some quick questions. After each one, tell us how it went. It takes about 15 minutes.</p><p>You have not had Heme/Onc yet, so wrong answers are fine. We are testing the site, not you.</p><p class="mut">Your answers are anonymous and only used to improve the site.</p>`,'Start');
+  if(P&&!S.open){const links=P.games?`<div class="games">${P.games.map(g=>`<a href="${B}play.html${g[3]}" data-g="${g[2]}"><b>${g[0]}</b><span>${g[1]}</span></a>`).join('')}</div>`:`<a class="go" href="${P.u}">${P.b}</a>`;
+    show(`<h1>${P.h}</h1><p>${P.p}</p><p>When you are done, tap <b>Give feedback</b> at the top of the page to come back here.</p>${links}<div class="row"><button class="lnk" id="skip">Skip this part</button></div>`,true);
+    m.querySelectorAll('a').forEach(a=>a.onclick=()=>{S.open=true;S.t0=Date.now();S.t1=null;S.game=a.dataset.g||null;S.back=a.getAttribute('href');save()});
+    document.getElementById('skip').onclick=()=>next(s,{skipped:true},null);return}
+  if(P)return form(s,`<h1>${H[s][0]}</h1>`,s==='quick'?'Next':'Next part',S.back?`<a class="lnk" href="${esc(S.back)}" id="bk">Go back to it</a>`:''),document.getElementById('bk')&&(document.getElementById('bk').onclick=()=>{S.t1=null;save()});
+  if(s==='end')return form('end',`<h1>${H.end[0]}</h1><p>${H.end[1]}</p>`,'Send');
+  show(`<h1>Thank you, that helps a lot</h1><p id="sent" role="status">Sending your answers.</p><p><button class="go" id="retry" hidden>Try again</button></p><p>Thought of something else?</p><textarea id="more" maxlength="1200" aria-label="Anything else"></textarea><div class="row"><button class="go" id="add">Send this too</button><a class="lnk" href="${B}">Keep exploring Bloodlines</a></div><p id="need" role="status"></p>`,true);
+  document.getElementById('retry').onclick=flush;
+  document.getElementById('add').onclick=()=>{const t=document.getElementById('more'),v=t.value.trim();if(!v)return;send('end',{more:v},null);t.value='';document.getElementById('need').textContent='Got it, thanks.'};
+  if(!busy)note()}
+if(S.open&&!S.t1){S.t1=Date.now();save()}
+render();flush();
+addEventListener('online',flush);
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+})();
+</script></body></html>
