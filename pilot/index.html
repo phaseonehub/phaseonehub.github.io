@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Help test Bloodlines</title><meta name="description" content="Try three short parts of the Heme/Onc site and say how each one went.">
+<title>Help test Bloodlines</title><meta name="description" content="Try a lesson and some quick questions on the Heme/Onc site and say how each one went.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
 <style>
@@ -52,9 +52,11 @@ const ASK={
  lesson:[Q('reading','How was the amount of reading?',['Too little','About right','Too much']),Q('follow','You have not had this lecture yet. Could you follow it?',['Yes','Mostly','Not really']),Q('finish','Did you get to the end?',['Yes','No, I stopped']),T('stuck','What slowed you down or made you want to stop?','Anything confusing, boring or annoying')],
  game:[Q('knew','Did you know what to do?',['Right away','After a minute','Never really']),Q('reading','How was the amount of reading?',['Too little','About right','Too much']),Q('learned','Did it teach you something, or was it just a game?',['Taught me something','A little','Just a game']),Q('again','Would you play another one?',['Yes','Maybe','No']),T('stuck','What was the best or worst part?')],
  quick:[Q('hard','How hard were the questions?',['Too easy','About right','Too hard']),Q('why','When you missed one, did the explanation help?',['Yes','Sort of','No','I did not miss any']),Q('again','Would you do another round?',['Yes','Maybe','No']),T('stuck','Anything confusing about the questions or pictures?')],
- end:[Q('use','During Heme/Onc, would you open this on your own?',['Yes, most weeks','Once or twice','Probably not']),Q('most','Which part would you use most?',['Lessons','Games','Quick check','None of them']),Q('look','How does the site look?',['Finished','Almost there','Rough']),T('change','If you could change one thing, what would it be?'),T('wrong','Did anything look wrong or broken?','A mistake in the content, a button that did not work')]};
+ end:[Q('use','During Heme/Onc, would you open this on your own?',['Yes, most weeks','Once or twice','Probably not']),Q('most','Which part would you use most?',['Lessons','Quick check','Both','Neither']),Q('look','How does the site look?',['Finished','Almost there','Rough']),T('change','If you could change one thing, what would it be?'),T('wrong','Did anything look wrong or broken?','A mistake in the content, a button that did not work')]};
 const H={lesson:['How was the lesson?'],game:['How was the game?'],quick:['How was the quick check?'],end:['Last few questions','Thinking about the whole site.']};
-const NEXT={start:'lesson',lesson:'game',game:'quick',quick:'end',end:'thanks'};
+/* Games are left out for now (Caleb, Dec 23, 2026: they need the lectures first). To test them later, put 'game' back in ORDER. */
+const ORDER=['lesson','quick'],SEQ=['start',...ORDER,'end','thanks'],NEXT={};SEQ.forEach((x,i)=>NEXT[x]=SEQ[i+1]);
+ORDER.forEach((x,i)=>PARTS[x].n=i+1);if(!SEQ.includes(S.at)){S.at='quick';S.open=false;S.t0=S.t1=null}
 const m=document.getElementById('m'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let busy=false;
 async function flush(){ if(busy)return;busy=true;
@@ -66,7 +68,7 @@ function send(step,answers,secs){const q=rd('hub-pilot-q')||[];q.push({pilot:PIL
 function note(){const n=document.getElementById('sent');if(!n)return;const left=(rd('hub-pilot-q')||[]).length;
   n.textContent=left?'Your answers have not gone through yet. Check your connection, then tap Try again.':'Your answers are in.';document.getElementById('retry').hidden=!left}
 const steps={thanks:'Done',start:'',end:'Last questions'};
-function show(html,focus){document.getElementById('where').textContent=PARTS[S.at]?'Part '+PARTS[S.at].n+' of 3':steps[S.at]||'';m.innerHTML=html;scrollTo(0,0);if(focus){const h=m.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}}
+function show(html,focus){document.getElementById('where').textContent=PARTS[S.at]?'Part '+PARTS[S.at].n+' of '+ORDER.length:steps[S.at]||'';m.innerHTML=html;scrollTo(0,0);if(focus){const h=m.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}}
 const field=x=>x.text?`<div style="margin-top:28px"><label class="lab" for="f-${x.k}">${x.q}</label><textarea id="f-${x.k}" name="${x.k}" maxlength="1200" placeholder="${x.ph}"></textarea></div>`
  :`<fieldset><legend>${x.q}</legend><div class="o${x.col?' col':''}">${x.o.map(o=>`<label><input type="radio" name="${x.k}" value="${esc(o)}"><span>${o}</span></label>`).join('')}</div></fieldset>`;
 function form(step,head,btn,extra){show(`${head}<form id="f">${ASK[step].map(field).join('')}<p id="need" role="status"></p><div class="row"><button class="go">${btn}</button>${extra||''}</div></form>`,true);
@@ -82,10 +84,10 @@ function form(step,head,btn,extra){show(`${head}<form id="f">${ASK[step].map(fie
 function seen(step){const o={};try{if(step==='lesson'){const l=(rd('ho-learned')||{})['anemia-intro'],p=(rd('ho-step')||{})['anemia-intro'];o._site=l?'finished':p?'stopped at screen '+(p.i+1):'not started'}if(step==='game'&&S.game)o.game=S.game;if(S.left)o._last=S.left}catch(e){}return o}
 function next(step,a,secs){if(S.draft)delete S.draft[step];S.done.push(step);S.at=NEXT[step];S.open=false;S.t0=S.t1=S.left=S.game=null;save();send(step,a,secs);render()}
 function render(){const s=S.at,P=PARTS[s];
-  if(s==='start')return form('start',`<h1>Help test the Heme/Onc site</h1><p>You will try three short parts of it: a lesson, a game and some quick questions. After each one, tell us how it went. It takes about 15 minutes.</p><p>You have not had Heme/Onc yet, so wrong answers are fine. We are testing the site, not you.</p><p class="mut">Your answers are anonymous and only used to improve the site.</p>`,'Start');
+  if(s==='start')return form('start',`<h1>Help test the Heme/Onc site</h1><p>You will do one lesson, then some quick questions on it. After each one, tell us how it went. It takes about 10 minutes.</p><p>You have not had Heme/Onc yet, so wrong answers are fine. We are testing the site, not you.</p><p class="mut">Your answers are anonymous and only used to improve the site.</p>`,'Start');
   if(P&&!S.open){const links=P.games?`<div class="games">${P.games.map(g=>`<a href="${B}play.html${g[3]}" data-g="${g[2]}"><b>${g[0]}</b><span>${g[1]}</span></a>`).join('')}</div>`:`<a class="go" href="${P.u}">${P.b}</a>`;
     show(`<h1>${P.h}</h1><p>${P.p}</p><p>When you are done, tap <b>Give feedback</b> at the top of the page to come back here.</p>${links}<div class="row"><button class="lnk" id="skip">Skip this part</button></div>`,true);
-    m.querySelectorAll('a').forEach(a=>a.onclick=()=>{S.open=true;S.t0=Date.now();S.t1=null;S.game=a.dataset.g||null;S.back=a.getAttribute('href');save()});
+    m.querySelectorAll('a').forEach(a=>a.onclick=()=>{S.open=true;S.label='Pilot, part '+P.n+' of '+ORDER.length;S.t0=Date.now();S.t1=null;S.game=a.dataset.g||null;S.back=a.getAttribute('href');save()});
     document.getElementById('skip').onclick=()=>next(s,{skipped:true},null);return}
   if(P)return form(s,`<h1>${H[s][0]}</h1>`,s==='quick'?'Next':'Next part',S.back?`<a class="lnk" href="${esc(S.back)}" id="bk">Go back to it</a>`:''),document.getElementById('bk')&&(document.getElementById('bk').onclick=()=>{S.t1=null;save()});
   if(s==='end')return form('end',`<h1>${H.end[0]}</h1><p>${H.end[1]}</p>`,'Send');
