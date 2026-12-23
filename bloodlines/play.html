@@ -337,8 +337,8 @@ body.picker .hud .hitem:not(:last-child){display:none}body.story .hitem:has(#mla
 <nav id="hubbar" aria-label="Phase One"><a class="h" href="../"><span aria-hidden="true">&#8592;&nbsp;</span>Phase One</a><a href="../bloodlines/" aria-current="page">Bloodlines</a><a href="../immune/">Immune System</a><a href="../spot-the-bug/">Spot the Bug</a><a href="../antibiotics/">Antibiotics</a></nav><script>/* While a pilot tester has a part open (see pilot.html), the top bar offers the way back. Gone after 3 hours or when the part is done. */
 (function(){try{var S=JSON.parse(localStorage.getItem('hub-pilot')||'null'),b=document.getElementById('hubbar');
   if(!S||!S.open||!S.t0||Date.now()-S.t0>108e5||!b)return;
-  var n={lesson:1,game:2,quick:3}[S.at];if(!n)return;
-  b.classList.add('pilot');b.innerHTML='<span>Pilot, part '+n+' of 3</span><button type="button">Give feedback</button>';
+  if(!S.label)return;
+  b.classList.add('pilot');b.innerHTML='<span></span><button type="button">Give feedback</button>';b.firstChild.textContent=S.label;
   b.querySelector('button').onclick=function(){try{S=JSON.parse(localStorage.getItem('hub-pilot'));S.t1=Date.now();S.left=(location.pathname.split('/').pop()+location.hash).slice(0,80);localStorage.setItem('hub-pilot',JSON.stringify(S))}catch(e){}
     location.href='../pilot/'}
 }catch(e){}})();
