@@ -329,10 +329,20 @@ body.picker .hud .hitem:not(:last-child){display:none}body.story .hitem:has(#mla
 #hubbar a:hover{color:#fff}#hubbar a.h{color:#fff;font-weight:700;padding-left:0;margin-right:auto}#hubbar a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -3px #F2B632}
 #hubbar a:focus-visible{outline:3px solid #F2B632;outline-offset:-3px}
 @media(max-width:820px){#intro{top:40px!important}#hubbar{min-height:40px}#hubbar a{min-height:40px}#hubbar a:not(.h):not([aria-current]){display:none}}
+#hubbar.pilot{justify-content:space-between}#hubbar.pilot button{font:inherit;font-weight:700;min-height:34px;margin:4px 0;position:relative;padding:4px 16px;border:0;border-radius:999px;background:#F2B632;color:#1D2340;cursor:pointer}
+#hubbar.pilot button::after{content:"";position:absolute;inset:-6px 0}
 @media print{#hubbar{display:none}}header a[href="index.html#/"]{display:none}</style>
 </head>
 <body>
-<nav id="hubbar" aria-label="Phase One"><a class="h" href="../"><span aria-hidden="true">&#8592;&nbsp;</span>Phase One</a><a href="../bloodlines/" aria-current="page">Bloodlines</a><a href="../immune/">Immune System</a><a href="../spot-the-bug/">Spot the Bug</a><a href="../antibiotics/">Antibiotics</a></nav>
+<nav id="hubbar" aria-label="Phase One"><a class="h" href="../"><span aria-hidden="true">&#8592;&nbsp;</span>Phase One</a><a href="../bloodlines/" aria-current="page">Bloodlines</a><a href="../immune/">Immune System</a><a href="../spot-the-bug/">Spot the Bug</a><a href="../antibiotics/">Antibiotics</a></nav><script>/* While a pilot tester has a part open (see pilot.html), the top bar offers the way back. Gone after 3 hours or when the part is done. */
+(function(){try{var S=JSON.parse(localStorage.getItem('hub-pilot')||'null'),b=document.getElementById('hubbar');
+  if(!S||!S.open||!S.t0||Date.now()-S.t0>108e5||!b)return;
+  var n={lesson:1,game:2,quick:3}[S.at];if(!n)return;
+  b.classList.add('pilot');b.innerHTML='<span>Pilot, part '+n+' of 3</span><button type="button">Give feedback</button>';
+  b.querySelector('button').onclick=function(){try{S=JSON.parse(localStorage.getItem('hub-pilot'));S.t1=Date.now();S.left=(location.pathname.split('/').pop()+location.hash).slice(0,80);localStorage.setItem('hub-pilot',JSON.stringify(S))}catch(e){}
+    location.href='../pilot/'}
+}catch(e){}})();
+</script>
 <header>
   <button class="brand" id="brand" title="Back to the games">Bloodlines</button>
   <div class="who" id="who">Playing as: the antigen</div>
