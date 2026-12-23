@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script>/* Progress carried over from an old address arrives in the link after "~hub~". Only old sites of ours are trusted,
+   only known keys are kept, and nothing already saved here is ever overwritten. Runs before the page's own scripts. */
+(function(){var h=location.hash,i=h.indexOf('~hub~');if(i<0)return;
+  try{var from=document.referrer?new URL(document.referrer).origin:'',ok=["https://ceoswari.github.io", "https://insidetheimmunesystem.github.io"];
+    if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))ok=ok.concat(['http://localhost:8841','http://127.0.0.1:8841']);
+    if(ok.indexOf(from)>=0){var o=JSON.parse(decodeURIComponent(h.slice(i+5)));
+      Object.keys(o).forEach(function(k){if(/^(ho-|hop-|sb-|ij-|abx-best$)/.test(k)&&typeof o[k]==='string'&&localStorage.getItem(k)===null)localStorage.setItem(k,o[k])})}
+  }catch(e){}
+  history.replaceState(null,'',location.pathname+location.search+(i>1?h.slice(0,i):''))})();
+try{localStorage.setItem('hub-last',"{\"u\": \"spot-the-bug/\", \"n\": \"Spot the Bug\"}")}catch(e){}</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot the bug</title>
+<meta name="claude:search" content="A click-through recognition and recall quiz for MIID Block II: parasites, vector-borne infections, fungi, mycobacteria, viral syndromes, congenital infections, fever and rash, STIs, HIV opportunistic infections, zoonoses, food-borne and travel infections, and distinctive antimicrobial drugs. Pick the organism from a one-line story, name it from a picture, match drugs, answer mixed questions, search a study list, and review weak areas. Every answer shows the lecture slide it came from.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141019);--ink:light-dark(#1d1626,#eee9f4);--mute:light-dark(#5d5568,#b3aabd);
+--band:light-dark(#3b1f5e,#2a1645);--bandink:#fff;--panel:light-dark(#f6f2fa,#1e1828);--line:light-dark(#ddd3e8,#3a3148);
+--acc:light-dark(#b8326a,#f07aa6);--ok:light-dark(#1c5fbf,#7fb0ff);--okbg:light-dark(#e6efff,#16233d);--no:light-dark(#8a5a00,#f0c060);--nobg:light-dark(#fff4d6,#33280f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+.gtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 6px}.gtop .gq{margin-left:auto;display:flex;gap:6px}
+.glist{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gsec{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}.gsec:first-child{border-top:0}
+.grow{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);font:15px Inter,sans-serif;text-align:left;padding:10px 12px;min-height:48px;cursor:pointer}
+.grow:hover{background:var(--panel)}.grow .gname{flex:1;font-weight:600}
+.box{width:22px;height:22px;flex:none;border:2px solid var(--line);border-radius:5px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.gsec.on .box,.gsec.some .box{background:var(--band);border-color:var(--band)}
+.gsec.off .gname{color:var(--mute);font-weight:500}
+.gpick{background:none;border:0;border-left:1px solid var(--line);color:var(--acc);font:600 14px Inter,sans-serif;padding:0 16px;min-height:48px;cursor:pointer}
+.gsub{grid-column:1/-1;padding:4px 12px 12px 44px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+header{background:var(--band);color:var(--bandink);padding:22px max(4vw,16px) 0}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:6px 0 14px;max-width:66ch;opacity:.9}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:0;border-bottom:4px solid transparent;padding:10px 11px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+nav button[aria-pressed=true]{border-bottom-color:#f07aa6;background:rgba(255,255,255,.08)}
+nav .cnt{display:inline-block;background:#f07aa6;color:#2a1645;border-radius:10px;font-size:12px;padding:0 6px;margin-left:4px}
+main{max-width:1000px;margin:0 auto;padding:18px max(3vw,16px) 60px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.sec{margin:6px 0 10px}.sec h3{font-size:14px;margin:0 0 5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.sec h3 button{background:none;border:0;color:var(--acc);font:600 13px Inter,sans-serif;cursor:pointer;text-transform:none;letter-spacing:0;margin-left:6px;padding:6px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:6px 12px;font:14px Inter,sans-serif;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.chip[aria-pressed=true] .meta{color:#ddd}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:11px 18px;font:600 16px Inter,sans-serif;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:14px;min-height:38px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.meta{color:var(--mute);font-size:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.stem{font-size:18px;margin:0 0 14px}
+.pic{display:block;max-width:100%;max-height:52vh;margin:0 auto 14px;border-radius:8px;cursor:zoom-in}
+.ch{display:grid;gap:8px}
+.ch button{text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:9px;padding:11px 14px;font:16px Inter,sans-serif;cursor:pointer;min-height:48px}
+.ch button:hover:not(:disabled){border-color:var(--acc)}
+.ch button.ok{border-color:var(--ok);background:var(--okbg)}
+.ch button.no{border-color:var(--no);background:var(--nobg)}
+.ch button .tag{float:right;font-weight:700;font-size:13px;margin-left:8px}
+.ch button.ok .tag{color:var(--ok)}.ch button.no .tag{color:var(--no)}
+.prog{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.exp{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.verdict{font-weight:700;font-size:18px;margin-bottom:6px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.bow{background:var(--panel);border-radius:9px;padding:12px 14px;margin:8px 0}
+.bow b{color:var(--acc)}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:8px 0;font-size:15px}
+.facts span{color:var(--mute);font-weight:600}
+.cross{border-left:4px solid var(--no);padding:8px 12px;margin:10px 0;background:var(--nobg);border-radius:0 8px 8px 0;font-size:15px}
+.again{border-left:4px solid var(--ok);padding:8px 12px;margin:0 0 12px;background:var(--okbg);border-radius:0 8px 8px 0;font-size:15px}
+.slides{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;scroll-snap-type:x mandatory}
+.slides figure{margin:0;flex:0 0 min(300px,78%);scroll-snap-align:start}
+.slides img{width:100%;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;display:block}
+.slides figcaption{font-size:13px;color:var(--mute);margin-top:3px}
+.next{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.thumbs figure{margin:0;width:150px}.thumbs img{width:150px;height:110px;object-fit:cover;border-radius:6px;cursor:zoom-in}
+.thumbs figcaption{font-size:13px;color:var(--mute)}
+#lb{position:fixed;inset:0;background:rgba(10,6,16,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;z-index:9}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:85vh;background:#fff;border-radius:6px}
+#lb p{color:#fff;margin:8px 0 0;text-align:center}#lb button{position:absolute;top:10px;right:12px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:10px 0 16px}
+.mode{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--panel);text-align:left;color:var(--ink);font:15px Inter,sans-serif}
+.mode:hover{border-color:var(--acc)}.mode b{display:block;font:600 19px Literata,Georgia,serif;margin-bottom:4px}
+.mode img{width:100%;height:110px;object-fit:cover;border-radius:7px;margin-bottom:8px;display:block}
+.browse h2{font-size:24px;margin:22px 0 8px}
+.bi{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.bi h3{margin:0 0 4px;font-size:17px}
+.bi .gtag{font-size:12px;color:var(--mute);font-weight:600}
+.search{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:48px}
+mark{background:var(--nobg);color:inherit;border-bottom:2px solid var(--no);padding:0 1px}
+.sum{font-size:20px}
+.miss li{margin:3px 0}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.wbar{grid-column:1/-1;height:8px;background:var(--panel);border-radius:4px;overflow:hidden}.wbar i{display:block;height:100%;background:var(--no)}
+.next{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px;margin-top:10px;border-top:1px solid var(--line)}
+.pic{min-width:min(100%,340px);object-fit:contain}
+.due{border:2px solid var(--ok);background:var(--okbg);border-radius:12px;padding:12px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.primer{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--panel)}
+.primer h3{margin:0 0 6px;font-size:17px}.primer table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.primer th,.primer td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}.primer th{background:var(--bg)}
+.tw{overflow-x:auto}dl.gl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:6px 0;font-size:15px}dl.gl dt{font-weight:600}dl.gl dd{margin:0}
+.empty{padding:20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+@media(max-width:600px){header{padding-top:10px}header h1{font-size:26px}header p{display:none}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{white-space:nowrap;padding:8px 9px;flex:none}}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .3s}}
+</style><style>#hubbar{flex:none;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 max(14px,calc((100vw - 1104px)/2));background:#1D2340;color:#fff;font:500 15px/1.2 "Source Sans 3",system-ui,sans-serif;position:relative;z-index:45}
+#intro{top:44px!important}
+#hubbar a{display:flex;align-items:center;min-height:44px;padding:0 11px;color:#D5DAEC;text-decoration:none;white-space:nowrap}
+#hubbar a:hover{color:#fff}#hubbar a.h{color:#fff;font-weight:700;padding-left:0;margin-right:auto}#hubbar a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -3px #F2B632}
+#hubbar a:focus-visible{outline:3px solid #F2B632;outline-offset:-3px}
+@media(max-width:820px){#intro{top:40px!important}#hubbar{min-height:40px}#hubbar a{min-height:40px}#hubbar a:not(.h):not([aria-current]){display:none}}
+@media print{#hubbar{display:none}}</style>
+</head><body>
+<nav id="hubbar" aria-label="Phase One"><a class="h" href="../"><span aria-hidden="true">&#8592;&nbsp;</span>Phase One</a><a href="../bloodlines/">Bloodlines</a><a href="../immune/">Immune System</a><a href="../spot-the-bug/" aria-current="page">Spot the Bug</a><a href="../antibiotics/">Antibiotics</a></nav>
+<header>
+<h1>Spot the bug</h1>
+<p>Read the one-line story, look at the picture, name the bug and its drug. Every answer shows the MIID Block II lecture slide it came from.</p>
+<nav id="nav">
+<button data-v="home" aria-pressed="true">Start</button>
+<button data-v="learn">Learn</button>
+<button data-v="one">One-liners</button>
+<button data-v="pic">Pictures</button>
+<button data-v="tx">Treatment</button>
+<button data-v="mix">Mixed</button>
+<button data-v="list">Study list</button>
+<button data-v="weak">Weak areas<span class="cnt" id="wc" hidden></span></button>
+</nav>
+</header>
+<main id="app"></main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button class="btn alt" id="lbx" style="color:#fff;border-color:#fff">Close</button><img id="lbi" alt=""><p id="lbc"></p></div>
+<script src="data.js"></script>
+<script src="more.js"></script>
+<script src="txshort.js"></script>
+<script src="imgs.js"></script>
+<script>
+{
+const SECS=(typeof SECTIONS!=='undefined')?SECTIONS:[['Parasites and vectors',GROUPS.slice()]];
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const OB=Object.fromEntries(O.map(o=>[o.id,o]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=store.get('sb-set',null)||{groups:GROUPS.slice(),recall:false};if(!S.sizes)S.sizes={};
+S.groups=S.groups.filter(g=>GROUPS.includes(g));
+let ST=store.get('sb-stats',{}); // per item {n:answers,m:misses,s:right in a row since last miss,t:time}
+const saveS=()=>store.set('sb-set',S);
+function mergeST(){const d=store.get('sb-stats',{});for(const k in d){if(!ST[k]||(d[k].t||0)>(ST[k].t||0))ST[k]=d[k]}}
+const saveST=()=>{mergeST();store.set('sb-stats',ST);weakCount()};
+window.addEventListener('storage',e=>{if(e.key==='sb-stats'){mergeST();weakCount()}});
+const slideLabel=r=>{const i=r.lastIndexOf('-');return (DECK[r.slice(0,i)]||r.slice(0,i))+', slide '+r.slice(i+1)};
+const isDrug=o=>!!o.drug;
+const active=()=>O.filter(o=>S.groups.includes(o.g));
+function groupOf(k){if(OB[k])return OB[k].g;if(GDRUG.some(x=>x.id===k))return 'Drug for a group';const h=HARD.find(x=>x.id===k);if(h){const a=h.c[h.a][1];return a&&OB[a]?OB[a].g:'Case questions'}return 'Other'}
+// spaced review: a miss comes back today, then after 1, 3 and 7 days; a right answer only moves it on
+// when it is due (so two right answers in one sitting do not clear it); right on 3 separate days clears it
+const DAY=864e5,GAPS=[1,3,7];
+const boxOf=r=>r.b!==undefined?r.b:(r.s>=2?3:0);
+const isWeak=k=>ST[k]&&ST[k].m>0&&boxOf(ST[k])<3;
+const isDue=k=>isWeak(k)&&(ST[k].due||0)<=Date.now();
+const dueIds=()=>Object.keys(ST).filter(isDue);
+const weakIds=()=>Object.keys(ST).filter(isWeak);
+function weakCount(){const n=dueIds().length;const c=$('#wc');c.hidden=!n;c.textContent=n;c.title=n+' due today'}
+function record(k,ok,fmt){mergeST();const r=ST[k]||{n:0,m:0,s:0};const now=Date.now();r.n++;r.t=now;
+  if(ok){r.s++;if(r.m>0&&boxOf(r)<3&&(r.due||0)<=now){r.b=boxOf(r)+1;r.due=r.b<3?now+GAPS[r.b-1]*DAY-36e5:0}}
+  else{r.m++;r.s=0;r.b=0;r.due=now;if(fmt)r.f=fmt}
+  ST[k]=r;saveST()}
+
+// ---------- question builders ----------
+// entries that are the same organism: a picture or a route/test could fit either, so they never share a
+// question in Pictures or as field answers; in story questions at most one sibling appears, as a real contrast
+const CLUSTERS=[['b1_sau','b1_mrsa','zf_sau','vr_stss','vr_sss'],['b6_nmm','vr_men'],['fm_mac','sh_mac'],['fm_tb','fm_mdr','fm_ltbi','fm_ept','fm_bcg'],
+ ['fm_cne','sh_ccm'],['vr_ccmv','sh_cmv','vr_cmvi','vr_cmvm','fx_cmvgi'],['fm_his','fx_dhis'],['vr_mea','fx_cmea'],['vr_parvo','fx_pgss'],['vr_ctox','sh_txp'],['zf_cpf','bx_cpg'],['bx_gbs','vr_gbs'],['vr_crub','vr_rub'],['b2_gas','vr_sca','vr_gtss'],
+ ['vr_vzv','vr_zos'],['fm_can','fm_cau'],['sh_gc','sh_dgi'],['sh_sy1','sh_sy2','sh_syl','sh_sy3','sh_nsy'],['vr_ebv','sh_pcnsl'],['sh_ct','sh_lgv'],['b1_efs','b1_vre']];
+const CL={};CLUSTERS.forEach((c,i)=>c.forEach(id=>CL[id]=i));
+const sib=(a,b)=>a!==b&&CL[a]!==undefined&&CL[a]===CL[b];
+// the same disease written up in two lectures: never both in one question
+const SAME=[['fm_cne','sh_ccm'],['fm_mac','sh_mac'],['b6_nmm','vr_men'],['vr_ccmv','sh_cmv']];const same2=(a,b)=>SAME.some(p=>p.includes(a)&&p.includes(b)&&a!==b);
+function orgChoices(ans,n=5,strict=false){
+  const art=ans.g==='Antiretrovirals';
+  const pool0=O.filter(o=>o.id!==ans.id&&isDrug(o)===isDrug(ans)&&(!isDrug(ans)||art&&o.g===ans.g||o.cls!==ans.cls)&&!(strict&&sib(o.id,ans.id))&&!same2(o.id,ans.id));
+  const same=shuf(pool0.filter(o=>o.g===ans.g)),sec=shuf(pool0.filter(o=>o.g!==ans.g&&secOf(o.g)===secOf(ans.g))),other=shuf(pool0.filter(o=>secOf(o.g)!==secOf(ans.g)));
+  const d=[];for(const o of [...same.slice(0,art?4:3),...(strict?sec:[]),...other,...sec,...same.slice(3)]){if(d.length>=n-1)break;if(d.some(x=>x.n===o.n||CL[x.id]!==undefined&&CL[x.id]===CL[o.id]))continue;if(sib(o.id,ans.id)&&d.some(x=>sib(x.id,ans.id)))continue;d.push(o)}
+  return shuf([ans,...d]).map(o=>({t:o.n,o:o.id,ok:o.id===ans.id}));
+}
+// drug families: two choices clash if the main drug of one appears anywhere in the other
+const FAM=[['doxy','doxycycline|tetracycline|minocycline'],['pen','penicillin|benzathine|amoxicillin(?!-clav)'],['ampi','ampicillin'],['ampho','amphotericin'],['gan','ganciclovir|valganciclovir'],['acy','acyclovir|valacyclovir|famciclovir'],
+ ['mac','macrolide|azithromycin|clarithromycin|erythromycin'],['vanc','vancomycin'],['tmp','tmp-smx'],['metro','metronidazole|tinidazole'],['alb','albendazole'],['pzq','praziquantel'],['ivm','ivermectin'],
+ ['ceph','ceftriaxone|cefotaxime|cephalosporin|cefazolin|ceftaroline|cefepime|ceftazidime'],['amg','aminoglycoside|gentamicin|streptomycin|amikacin|tobramycin'],['fq','levofloxacin|ciprofloxacin|moxifloxacin|fluoroquinolone'],
+ ['carb','carbapenem|meropenem|imipenem|ertapenem'],['sup','supportive|no antibiotics|none needed|oral rehydration'],['chq','chloroquine'],['prim','primaquine'],['azole','fluconazole|itraconazole|voriconazole|azole'],
+ ['echi','echinocandin'],['pyri','pyrimethamine'],['clinda','clindamycin'],['ivig','ivig'],['anti','antitoxin|immune globulin'],['ripe','ripe|isoniazid|rifampin|rifapentine'],['dec','\\bdec\\b|diethylcarbamazine'],
+ ['naf','nafcillin|oxacillin'],['fosfo','fosfomycin'],['dapsone','dapsone'],['teco','tecovirimat'],['dapto','daptomycin|linezolid'],['atov','atovaquone'],['surg','surgery|surgical|drain']].map(([k,r])=>[k,new RegExp(r,'i')]);
+function fams(t){const hits=[];for(const [k,re] of FAM){const m=re.exec(t);if(m)hits.push([m.index,k])}hits.sort((a,b)=>a[0]-b[0]);return{first:hits.length?hits[0][1]:t.toLowerCase(),all:new Set(hits.map(h=>h[1]))}}
+function clash(a,b){const A=fams(a),B=fams(b);return a.toLowerCase()===b.toLowerCase()||B.all.has(A.first)||A.all.has(B.first)||[...A.all].some(k=>B.all.has(k))}
+const secOf=g=>{const s=SECS.find(x=>x[1].includes(g));return s?s[0]:g};
+const txText=o=>(typeof TXS!=='undefined'&&o.id in TXS)?(TXS[o.id]?TXS[o.id][0]:null):o.tx;
+const toks=t=>new Set((t.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(w=>!['the','and','with','from','for','are','was','its','that','this','into','than','then','not'].includes(w)));
+function routeCat(t){t=t.toLowerCase();
+  if(/\bsex|sexual|genital|partners?\b/.test(t))return'sex';if(/\bmother|placenta|\bbirth|pregnan|vertical|congenital/.test(t))return'mom';
+  if(/\bticks?\b|mosquito|\bfl(y|ies)\b|sandfly|tsetse|\bbugs?\b|\blice\b|louse|\bfleas?\b|\bmites?\b|\bbites?\b/.test(t))return'vector';
+  if(/inhal|airborne|droplet|aerosol|breath|respiratory/.test(t))return'air';
+  if(/swallow|\beat(s|en|ing)?\b|ingest|\bfoods?\b|\bwater\b|\braw\b|undercook|fecal-oral|\bmilk\b|\bmeat|\bfish\b|\bpork\b|\bbeef\b|oyster|shellfish|produce|oocyst|\bcysts?\b|\bpools?\b|gi tract/.test(t))return'gut';
+  if(/saliva|secretion|\bkiss|person to person|close contact|contact with/.test(t))return'contact';if(/spread from|focus/.test(t))return'spread';if(/environment|\bsoil\b|\bmold/.test(t))return'env';
+  if(/\bskin\b|wound|penetrat|barefoot|scratch|\bcuts?\b/.test(t))return'skin';
+  if(/flora|endogenous|reactivat|\bown\b/.test(t))return'flora';if(/hospital|healthcare|catheter|ventilator|surgery/.test(t))return'hosp';return null}
+// a stem must not hand over the answer: too many of the answer's words in it, or the drug itself
+function overlap(stem,ans){const A=toks(ans),S2=toks(stem);if(!A.size)return 0;let i=0;A.forEach(w=>{if(S2.has(w)||[...S2].some(x=>x.length>4&&w.length>4&&x.slice(0,5)===w.slice(0,5)))i++});return i/A.size}
+const POSTINF=/guillain|reactive arthritis|rheumatic fever|glomerulonephritis/i;
+function okStem(stem,ans,f){if(!stem)return false;if(f==='tx'){const fa=fams(ans);for(const k of fa.all){const re=FAM.find(x=>x[0]===k)[1];if(re.test(stem))return false}if(POSTINF.test(stem))return false;return overlap(stem,ans)<0.5}return overlap(stem,ans)<0.34}
+function similar(a,b){if(a.toLowerCase()===b.toLowerCase())return true;const A=toks(a),B=toks(b);if(!A.size||!B.size)return false;let i=0;A.forEach(w=>{if(B.has(w))i++});return i/Math.min(A.size,B.size)>=0.6}
+function pickDistinct(ansText,cands,n){const out=[ansText];for(const c of cands){if(out.length>=n)break;if(out.some(x=>clash(x,c)||similar(x,c)))continue;out.push(c)}return out}
+const KIND={pzq:'p',alb:'p',ivm:'p',dec:'p',chq:'p',prim:'p',atov:'p',pyri:'p',ampho:'f',azole:'f',echi:'f',gan:'v',acy:'v',sup:'o',anti:'o',ivig:'o',surg:'o'};
+function kind(t){if(/benznidazole|suramin|antimony|artemether|artesunate|triclabendazole|nitazoxanide|paromomycin/i.test(t))return'p';if(/oseltamivir|baloxavir|\bART\b/.test(t))return'v';if(/imiquimod|podophyllin/i.test(t))return'o';const f=fams(t).first;return KIND[f]||(/^[a-z]+$/.test(f)&&f.length<7?'b':'b')}
+function fieldChoices(ans,f,n=5){
+  if(f==='tx'){
+    const a=txText(ans);const k=kind(a);const nd=O.filter(o=>!isDrug(o)&&o.id!==ans.id&&!sib(o.id,ans.id)&&txText(o));
+    const sk=shuf(nd.filter(o=>kind(txText(o))===k)),ok=shuf(nd.filter(o=>kind(txText(o))!==k));
+    const sameSec=sk.filter(o=>secOf(o.g)===secOf(ans.g)),otherSec=sk.filter(o=>secOf(o.g)!==secOf(ans.g));
+    // three of the same drug kind (one or two from the same lecture section, the rest from other topics), then one wild card
+    const kindPick=pickDistinct(a,[...sameSec.slice(0,2),...otherSec,...sameSec.slice(2)].map(txText),4);
+    const ts=pickDistinct(a,[...kindPick.slice(1),...ok.map(txText),...sk.map(txText)],n);
+    return shuf(ts.map((t,i)=>({t,o:i?null:ans.id,ok:i===0})));
+  }
+  // route / test: skip siblings and any text that says nearly the same thing as one already chosen
+  const out=[{t:ans[f],o:ans.id,ok:true}];
+  const nd=O.filter(o=>!isDrug(o)&&o.id!==ans.id&&!sib(o.id,ans.id)&&o[f]);
+  for(const o of [...shuf(nd.filter(o=>o.g===ans.g)).slice(0,2),...shuf(nd.filter(o=>o.g!==ans.g)),...shuf(nd.filter(o=>o.g===ans.g))]){if(out.length>=n)break;if(out.some(x=>similar(x.t,o[f])))continue;if(f==='r'&&(!routeCat(o[f])||routeCat(o[f])===routeCat(ans[f])))continue;out.push({t:o[f],o:o.id,ok:false})}
+  return shuf(out);
+}
+const GENERIC=new Set('fever disease infection infections syndrome meningitis pneumonia genital latent early late types type virus viral bacterial and with from the acute chronic congenital neonatal primary secondary tertiary group complex species colitis poisoning toxin food disseminated pneumoniae transplant patients brain skin aids in'.split(' '));
+function nameWords(o){const w=new Set();const main=o.n.replace(/\(.*?\)/g,' ');const par=(o.n.match(/\((.*?)\)/g)||[]).join(' ');
+  (main.match(/[A-Za-z][A-Za-z0-9-]*/g)||[]).forEach(t=>{const l=t.toLowerCase();if(!GENERIC.has(l)&&(l.length>3||/\d/.test(l)||t===t.toUpperCase()&&t.length>1))w.add(l)});
+  (par.match(/[A-Za-z][A-Za-z0-9-]*/g)||[]).forEach(t=>{const l=t.toLowerCase();if((t===t.toUpperCase()&&t.length>1)||/\d/.test(t)&&t.length>2||/worm$|fluke$/.test(l)&&l.length>5)w.add(l)});return w}
+const stem1=l=>l.replace(/(es|s)$/,'');
+function mask(o,txt){if(!txt)return txt;const ws=[...nameWords(o)];return txt.replace(/[A-Za-z][A-Za-z0-9-]*/g,t=>{const l=t.toLowerCase();for(const w of ws){if(l===w||stem1(l)===stem1(w)||(w.length>5&&Math.abs(l.length-w.length)<=3&&l.slice(0,w.length-2)===w.slice(0,w.length-2)))return '____'}return t})}
+const qOne=o=>({k:o.id,ans:o,f:'one',stem:mask(o,pick(o.l)),lead:isDrug(o)?'Which drug is this?':'Which one is this?',ch:orgChoices(o)});
+const qPic=(o,im)=>({k:o.id,ans:o,f:'pic',img:im||pick(o.img),lead:'Which one is this?',ch:orgChoices(o,5,true)});
+const qTx=o=>({k:o.id,ans:o,f:'tx',stem:'How do you treat '+o.n+'?',ch:fieldChoices(o,'tx')});
+const w1=t=>t.toLowerCase().replace(/[^a-z0-9 -]/g,'').split(' ')[0];
+function qG(g){const k=kind(g.a);const d=shuf(DRUGS);const ts=[g.a];for(const x of [...d.filter(x=>kind(x)===k).slice(0,6),...d]){if(ts.length>=5)break;if(ts.some(y=>w1(y)===w1(x)||similar(y,x)))continue;ts.push(x)}return{k:g.id,g,stem:g.q,ch:shuf(ts.map((t,i)=>({t,ok:i===0,d:t})))}}
+function qR(r){const o=OB[r.o];return{k:o.id,ans:o,stem:'Which one is treated with '+r.d+'?',ch:orgChoices(o)}}
+const qH=h=>({k:h.id,h,f:'hard',stem:h.q,ch:shuf(h.c.map((c,i)=>({t:c[0],o:c[1],ok:i===h.a})))});
+function qMix(o){
+  if(isDrug(o))return qOne(o);
+  const T=[];const hasImg=o.img&&o.img.length;const tx=txText(o);
+  // only stems that do not already say the answer (and no post-infectious complication for "treat it")
+  if(tx){const st=o.l.filter(x=>okStem(x,tx,'tx'));if(st.length)T.push(()=>({k:o.id,ans:o,f:'mtx',stem:mask(o,pick(st)),lead:'What is the treatment?',ch:fieldChoices(o,'tx')}));
+    if(hasImg)T.push(()=>({k:o.id,ans:o,f:'mtx',img:pick(o.img),lead:'This was found in your patient. What is the treatment?',ch:fieldChoices(o,'tx')}));}
+  if(o.r&&routeCat(o.r)&&hasImg)T.push(()=>({k:o.id,ans:o,f:'mr',img:pick(o.img),lead:'This was found in your patient. How did they most likely get it?',ch:fieldChoices(o,'r')}));
+  // route and test questions use a patient case, never the one-liner (it usually states the route itself)
+  const cases=o.l.slice(1);
+  const dxc=o.dx?cases.filter(x=>okStem(x,o.dx,'dx')):[],rc=o.r&&routeCat(o.r)?cases.filter(x=>okStem(x,o.r,'r')):[];
+  if(dxc.length)T.push(()=>({k:o.id,ans:o,f:'mdx',stem:mask(o,pick(dxc)),lead:'How do you confirm it?',ch:fieldChoices(o,'dx')}));
+  if(rc.length)T.push(()=>({k:o.id,ans:o,f:'mr',stem:mask(o,pick(rc)),lead:'How did this patient most likely get it?',ch:fieldChoices(o,'r')}));
+  return T.length?pick(T)():qOne(o);
+}
+const hardOn=h=>{const a=h.c[h.a][1];return !a||!OB[a]||S.groups.includes(OB[a].g)};
+// a "drug for a group" question belongs to the groups of the organisms it names; if it names none, to the organisms that drug treats
+const GDG={};function gdGroups(g){if(GDG[g.id])return GDG[g.id];const t=(g.q+' '+(g.why||'')).toLowerCase();
+  let gs=new Set(O.filter(o=>!isDrug(o)&&[...nameWords(o)].some(w=>w.length>4&&new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t))).map(o=>o.g));
+  if(!gs.size){const k=w1(g.a);gs=new Set(O.filter(o=>!isDrug(o)&&o.tx&&o.tx.toLowerCase().includes(k)).map(o=>o.g))}
+  return GDG[g.id]=[...gs]}
+const gdrugOn=g=>gdGroups(g).some(x=>S.groups.includes(x));
+function itemMaker(k){
+  const o=OB[k];if(o){const fm=ST[k]&&ST[k].f;
+    if(fm==='pic'&&o.img&&o.img.length)return()=>qPic(o);if(fm==='tx'&&txText(o))return()=>qTx(o);
+    if(fm&&fm[0]==='m'&&!isDrug(o))return()=>{for(let i=0;i<8;i++){const q=qMix(o);if(q.f===fm)return q}return qMix(o)};
+    if(fm==='one')return()=>qOne(o);
+    const f=[()=>qOne(o)];if(o.img&&o.img.length)f.push(()=>qPic(o));if(txText(o))f.push(()=>qTx(o));return()=>pick(f)()}
+  const g=GDRUG.find(x=>x.id===k);if(g)return()=>qG(g);const h=HARD.find(x=>x.id===k);if(h)return()=>qH(h);return null;
+}
+function pool(mode){
+  const os=active();
+  if(mode==='one')return os.map(o=>()=>qOne(o));
+  if(mode==='pic')return os.filter(o=>o.img&&o.img.length).flatMap(o=>o.img.map(im=>()=>qPic(o,im)));
+  if(mode==='tx')return [...os.filter(o=>txText(o)).map(o=>()=>qTx(o)),...GDRUG.filter(gdrugOn).map(g=>()=>qG(g)),
+    ...RDRUG.filter(r=>OB[r.o]&&S.groups.includes(OB[r.o].g)).map(r=>()=>qR(r))];
+  if(mode==='mix'){const hs=HARD.filter(hardOn).map(h=>()=>qH(h));return S.hardOnly?hs:[...os.filter(o=>!isDrug(o)).map(o=>()=>qMix(o)),...hs]}
+  return [];
+}
+// fewer questions than the round size: after all of them, reshuffle and repeat to fill the round
+// the same question never shows its answer in the same spot twice in a row (also across rounds)
+const POS=store.get('sb-pos',{});
+function fresh(q){const id=q.k+'|'+(q.lead||q.stem||'').slice(0,40);const i=q.ch.findIndex(c=>c.ok);
+  if(q.ch.length>1&&POS[id]===i){const r=1+Math.floor(Math.random()*(q.ch.length-1));q.ch=q.ch.map((_,j)=>q.ch[(j+r)%q.ch.length])}
+  POS[id]=q.ch.findIndex(c=>c.ok);return q}
+function makeRound(fs,size){
+  let qs=shuf(fs).slice(0,size).map(f=>fresh(f()));let repeat=false;
+  if(fs.length&&fs.length<size){repeat=true;
+    while(qs.length<size){for(const f of shuf(fs)){if(qs.length>=size)break;const q=fresh(f());if(fs.length>1&&qs[qs.length-1].k===q.k)continue;q.rep=true;qs.push(q)}}}
+  store.set('sb-pos',POS);return{qs,repeat,unique:fs.length};
+}
+
+// ---------- quiz runner ----------
+let R=null;
+function start(mode,keys){
+  let b;
+  if(keys){const fs=shuf(keys).slice(0,20).map(itemMaker).filter(Boolean);b=makeRound(fs,fs.length)}
+  else{const fs=pool(mode);b=makeRound(fs,roundSize(mode,fs.length))}
+  if(!b.qs.length){app.innerHTML=`<div class="empty"><p>${keys?'No weak areas right now. Nice.':'Nothing here yet. Turn on at least one group.'}</p><button class="btn" id="bk">Back</button></div>`;$('#bk').onclick=()=>go(keys?'weak':mode);return}
+  R={mode,keys,qs:b.qs,i:0,right:0,missed:[],unique:b.unique,answered:false};saveR();show();
+}
+// an unfinished round survives a reload or a phone killing the tab
+function saveR(){if(!R)return;try{localStorage.setItem('sb-round',JSON.stringify({...R,missed:R.missed.map(q=>R.qs.indexOf(q)),qs:R.qs.map(q=>({...q,ans:q.ans?q.ans.id:null,h:q.h?q.h.id:null,g:q.g?q.g.id:null}))}))}catch(e){}}
+function loadR(){const d=store.get('sb-round',null);if(!d||!d.qs||d.i>=d.qs.length)return null;
+  const qs=d.qs.map(q=>({...q,ans:q.ans?OB[q.ans]:null,h:q.h?HARD.find(x=>x.id===q.h):null,g:q.g?GDRUG.find(x=>x.id===q.g):null}));
+  if(qs.some(q=>(q.k&&!q.ans&&!q.h&&!q.g)))return null;return{...d,qs,missed:d.missed.map(i=>qs[i]).filter(Boolean)}}
+const clearR=()=>{try{localStorage.removeItem('sb-round')}catch(e){}};
+function resumeBox(){const d=store.get('sb-round',null);if(!d||!d.qs||d.i>=d.qs.length)return '';const name=d.keys?'Review':(INFO[d.mode]||LEARNINFO)[0];
+  return `<div class="due"><span><b>Unfinished round:</b> ${esc(name)}, question ${d.i+1} of ${d.qs.length}</span><button class="btn sm" id="resume">Pick up where I left off</button><button class="btn alt sm" id="drop">Discard it</button></div>`}
+function bindResume(){const r=$('#resume');if(r)r.onclick=()=>{const x=loadR();if(!x){clearR();go('home');return}R=x;R.answered=false;show()};const d=$('#drop');if(d)d.onclick=()=>{clearR();go(PAGE)}}
+// group picker: one row per lecture section, tap the row to turn the whole section on or off,
+// "Pick" opens its groups; counts are for the tab you are on
+let OPEN=new Set(),PMODE=null;
+function countFor(mode,gs){const keep=S.groups;S.groups=gs;const n=mode?pool(mode).length:O.filter(o=>gs.includes(o.g)).length;S.groups=keep;return n}
+function groupChips(mode){
+  PMODE=mode;
+  const total=countFor(mode,S.groups);
+  const rows=SECS.map(([sec,gs],si)=>{
+    const live=gs.filter(g=>countFor(mode,[g])>0);if(!live.length)return '';
+    const on=live.filter(g=>S.groups.includes(g)).length;const state=on===0?'off':on===live.length?'on':'some';
+    const n=countFor(mode,live);
+    return `<div class="gsec ${state}"><button class="grow" data-sa="${si}" aria-pressed="${state==='on'}">
+      <span class="box" aria-hidden="true">${state==='on'?'&#10003;':state==='some'?'&ndash;':''}</span>
+      <span class="gname">${esc(sec)}</span><span class="meta">${state==='some'?on+' of '+live.length+' groups, ':''}${n} q</span></button>
+      ${live.length>1?`<button class="gpick" data-open="${si}" aria-expanded="${OPEN.has(si)}">${OPEN.has(si)?'Done':'Pick'}</button>`:''}
+      ${OPEN.has(si)?`<div class="bar gsub">${live.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${S.groups.includes(g)}">${esc(g)} <span class="meta">${countFor(mode,[g])}</span></button>`).join('')}</div>`:''}</div>`}).join('');
+  return `<div class="gtop"><b>What to include</b><span class="meta">${total} ${mode?'questions':'entries'} selected</span>
+    <span class="gq"><button class="chip" id="gall">Everything</button><button class="chip" id="gnone">Clear</button></span></div><div class="glist">${rows}</div>`;
+}
+function bindGroups(after){
+  const live=gs=>gs.filter(g=>countFor(PMODE,[g])>0);
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.groups=S.groups.includes(g)?S.groups.filter(x=>x!==g):[...S.groups,g];saveS();after()});
+  app.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{const gs=live(SECS[+b.dataset.sa][1]);const on=gs.every(g=>S.groups.includes(g));S.groups=on?S.groups.filter(g=>!gs.includes(g)):[...new Set([...S.groups,...gs])];saveS();after()});
+  app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const i=+b.dataset.open;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);after()});
+  $('#gall').onclick=()=>{S.groups=GROUPS.slice();saveS();after()};$('#gnone').onclick=()=>{S.groups=[];saveS();after()};
+}
+const INFO={one:['One-liners','Read a one-line story or a patient from the lecture cases, then pick what it is.'],
+pic:['Pictures','Eggs, smears, stains, cultures, rashes and scans from the slides. Name it.'],
+tx:['Treatment','Drug for each organism, drug for each group, and which organism goes with an unusual drug.'],
+mix:['Mixed','Two- and three-step questions: identify it from a story or picture, then give the treatment, the route or the test. Includes harder case questions.']};
+function roundSize(mode,n){const v=S.sizes[mode]||10;return v==='all'||v>=n?n:v}
+function intro(mode){
+  const n=pool(mode).length;const cur=S.sizes[mode]||10;
+  const opts=[5,10,20].filter(v=>v<n);const sel=cur==='all'||cur>=n?'all':cur;
+  app.innerHTML=`${resumeBox()}<h2 style="font-size:28px;margin-bottom:6px">${INFO[mode][0]}</h2><p>${INFO[mode][1]}</p>${groupChips(mode)}
+  ${mode==='mix'?`<div class="bar" style="margin-top:10px"><button class="chip" id="ho" aria-pressed="${!!S.hardOnly}">Hard cases only</button><span class="meta">Multi-step patient cases written to exam level.</span></div>`:''}
+  <div class="bar" style="margin-top:12px"><span class="meta">Round:</span>${opts.map(v=>`<button class="chip" data-n="${v}" aria-pressed="${sel===v}">${v} questions</button>`).join('')}<button class="chip" data-n="all" aria-pressed="${sel==='all'}">All ${n}</button>
+  <button class="chip" id="rc" aria-pressed="${S.recall}">Recall first (hide choices until I'm ready)</button></div>
+  <div class="bar" style="margin-top:8px"><button class="btn" id="go" ${n?'':'disabled'}>Start ${n?roundSize(mode,n)+' questions':''}</button></div>`;
+  bindGroups(()=>intro(mode));
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.sizes[mode]=b.dataset.n==='all'?'all':+b.dataset.n;saveS();intro(mode)});
+  $('#rc').onclick=()=>{S.recall=!S.recall;saveS();intro(mode)};bindResume();
+  const ho=$('#ho');if(ho)ho.onclick=()=>{S.hardOnly=!S.hardOnly;saveS();intro(mode)};
+  $('#go').onclick=()=>start(mode);
+}
+function show(){
+  const q=R.qs[R.i];const pct=Math.round(R.i/R.qs.length*100);
+  const firstRep=q.rep&&!(R.qs[R.i-1]&&R.qs[R.i-1].rep);
+  R.answered=false;saveR();
+  app.innerHTML=`<div class="meta">Question ${R.i+1} of ${R.qs.length} · <span id="rt">${R.right}</span> right</div><div class="prog"><i style="width:${pct}%"></i></div>
+  ${firstRep?`<div class="again">You've seen all ${R.unique}. Here they come again in a new order: this pass is where it sticks.</div>`:''}
+  <div class="card">${q.img?`<img class="pic" src="${IM(q.img[0])}" alt="Image to identify">`:''}
+  ${q.stem?`<p class="stem">${esc(q.stem)}</p>`:''}${q.lead?`<p class="stem"><b>${esc(q.lead)}</b></p>`:''}
+  ${S.recall?`<div id="rv"><p class="meta">Say your answer out loud first.</p><button class="btn" id="showch">Show choices</button></div>`:''}
+  <div class="ch" id="ch" ${S.recall?'hidden':''}>${q.ch.map((c,i)=>`<button data-i="${i}">${esc(c.t)}<span class="tag"></span></button>`).join('')}</div>
+  <div id="ex"></div></div>`;
+  let shownAt=Date.now();
+  if(S.recall)$('#showch').onclick=()=>{$('#rv').remove();$('#ch').hidden=false;shownAt=Date.now();$('#ch button').focus()};
+  // a quick double tap on "Show choices" must not land on the first answer
+  app.querySelectorAll('#ch button').forEach(b=>b.onclick=()=>{if(Date.now()-shownAt<450)return;answer(+b.dataset.i)});
+  app.querySelectorAll('img.pic').forEach(i=>i.onclick=()=>lb(i.src,''));
+}
+function slidesHtml(src){if(!src||!src.length)return '';return `<p style="margin:12px 0 4px"><b>Where this is in the lectures</b> <span class="meta">(tap a slide to enlarge)</span></p>
+  <div class="slides">${src.map(r=>`<figure><img src="${SL(r)}" alt="${esc(slideLabel(r))}" data-cap="${esc(slideLabel(r))}" loading="lazy"><figcaption>${esc(slideLabel(r))}</figcaption></figure>`).join('')}</div>`}
+function factRows(o){
+  if(isDrug(o))return [['Class',o.cls],['How it works',o.moa],['Used for',o.use],['Signature side effect',o.tox],["Don't confuse",o.look]];
+  return [['Gets in',o.r],['Vector',o.v],['Find it',o.dx],['Treat',o.tx||'No regimen given in the lecture'],["Don't confuse",o.look]];
+}
+const factsHtml=(o,f=esc)=>`<div class="facts">${factRows(o).filter(r=>r[1]).map(([k,v])=>`<div><span>${k}: </span>${f(v)}</div>`).join('')}</div>`;
+const orgBlock=o=>`<div class="bow"><b>${esc(o.n)}:</b> ${esc(o.l[0])}</div>${factsHtml(o)}`;
+function drugUse(d){const k=d.split(' ')[0].toLowerCase().replace(/[()]/g,'');return O.filter(o=>!isDrug(o)&&o.tx&&o.tx.toLowerCase().includes(k)).map(o=>o.n)}
+// "tell them apart": use the look-alike line that names the other one; otherwise give both
+const names=o=>[...nameWords(o)].filter(w=>w.length>3);
+const mentions=(txt,o)=>!!txt&&names(o).some(w=>txt.toLowerCase().includes(w));
+function contrast(o,w){if(mentions(o.look,w))return ' <br>Tell them apart: '+esc(o.look);if(mentions(w.look,o))return ' <br>Tell them apart: '+esc(w.look);
+  return `<br>Tell them apart: <b>${esc(o.n)}</b> ${esc([o.r&&'gets in by '+o.r.charAt(0).toLowerCase()+o.r.slice(1),o.dx&&'confirmed by '+o.dx.charAt(0).toLowerCase()+o.dx.slice(1)].filter(Boolean).join('; ')||o.l[0])}. <b>${esc(w.n)}</b> ${esc([w.r&&'gets in by '+w.r.charAt(0).toLowerCase()+w.r.slice(1),w.dx&&'confirmed by '+w.dx.charAt(0).toLowerCase()+w.dx.slice(1)].filter(Boolean).join('; ')||w.l[0])}.`}
+function answer(i){
+  {const rv=$('#rv');if(rv)rv.remove();$('#ch').hidden=false}
+  const q=R.qs[R.i];const c=q.ch[i];const ok=c.ok;
+  app.querySelectorAll('#ch button').forEach((b,j)=>{b.disabled=true;const cj=q.ch[j];if(cj.ok){b.classList.add('ok');b.querySelector('.tag').textContent='Correct answer'}else if(j===i){b.classList.add('no');b.querySelector('.tag').textContent='Your pick'}});
+  if(R.answered)return;R.answered=true;
+  record(q.k,ok,q.f);
+  if(ok)R.right++;else R.missed.push(q);const rt=$('#rt');if(rt)rt.textContent=R.right;
+  let h=`<div class="verdict ${ok?'ok':'no'}">${ok?'Correct':'Not quite'}: ${esc(q.ch.find(x=>x.ok).t)}</div>`;
+  let src=[];
+  if(q.g){h+=`<div class="bow">${esc(q.g.why)}</div>`;src=q.g.src;
+    if(!ok){const u=drugUse(c.d);h+=`<div class="cross"><b>${esc(c.t)}</b> ${u.length?'is the drug for: '+esc(u.slice(0,6).join(', ')):'is not the answer for this group.'}</div>`}}
+  else if(q.h){h+=`<div class="bow">${esc(q.h.why)}</div>`;src=q.h.src;
+    if(!ok&&c.o&&OB[c.o]){const w=OB[c.o];h+=`<div class="cross">Your pick points to <b>${esc(w.n)}</b>: ${esc(w.l[0])}</div>`}}
+  else{const o=q.ans;h+=orgBlock(o);src=o.src;
+    if(q.img)h+=`<p class="meta" style="margin:4px 0">In the picture: ${esc(q.img[1])}</p>`;
+    if(!ok&&c.o&&c.o!==o.id&&OB[c.o]){const w=OB[c.o];h+=`<div class="cross">You picked <b>${esc(w.n)}</b>. Its story: ${esc(w.l[0])}${contrast(o,w)}</div>`}
+    if(!ok&&!q.img&&o.img&&o.img.length)h+=`<div class="thumbs">${o.img.map(im=>`<figure><img src="${IM(im[0])}" alt="" data-cap="${esc(im[1])}"><figcaption>${esc(im[1])}</figcaption></figure>`).join('')}</div>`;}
+  h+=slidesHtml(src);
+  h+=`<div class="next"><button class="btn" id="nx">${R.i+1<R.qs.length?'Next question':'See results'}</button></div>`;
+  $('#ex').innerHTML=`<div class="exp">${h}</div>`;
+  $('#ex').querySelectorAll('img').forEach(im=>im.onclick=()=>lb(im.src,im.dataset.cap||''));
+  R.i++;saveR();R.i--;
+  $('#nx').onclick=()=>{R.i++;if(R.i<R.qs.length){show();window.scrollTo(0,0)}else done()};$('#nx').focus({preventScroll:true});
+}
+function done(){
+  clearR();const n=R.qs.length;
+  const names=[...new Set(R.missed.map(q=>q.ans?q.ans.n:(q.g?q.g.q:(q.h?q.h.q.slice(0,90)+'...':q.ch.find(x=>x.ok).t))))];
+  app.innerHTML=`<div class="card"><p class="sum"><b>${R.right} of ${n}</b> right.</p>
+  ${names.length?`<p>Worth another look (logged under Weak areas):</p><ul class="miss">${names.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>Clean round.</p>'}
+  <div class="bar"><button class="btn" id="ag">New round</button>${weakIds().length?`<button class="btn alt" id="pw">Go to weak areas</button>`:''}<button class="btn alt" id="hm">Change mode</button></div></div>`;
+  if(R.mode==='learn'){const L=S.learn;const n2=O.filter(o=>o.g===L.g).length;$('#ag').textContent=L.pos+4<n2?'Next 4 cards':'Back to the groups';$('#ag').onclick=()=>{if(L.pos+4<n2)L.pos+=4;else S.learn={g:null,pos:0};saveS();go('learn')};}
+  else $('#ag').onclick=()=>R.keys?start('weak',dueIds().length?dueIds():weakIds()):start(R.mode);const pw=$('#pw');if(pw)pw.onclick=()=>go('weak');$('#hm').onclick=()=>go('home');
+}
+function IM(k){return (window.IMGS&&IMGS[k])||'img/'+k+'.jpg'}
+function SL(r){return (window.SLD&&SLD[r])||'slides/'+r+'.jpg'}
+function home(){
+  const dn=dueIds().length;
+  app.innerHTML=`${resumeBox()}${dn?`<div class="due"><span><b>Due today: ${dn}</b> missed item${dn===1?'':'s'} ready for review. Spaced out (tomorrow, then 3 days, then a week) so they stick.</span><button class="btn sm" id="dq">Review them now</button></div>`:''}<p style="max-width:66ch">If the facts keep slipping, stop studying them as lists. Each organism here is a short story: how it gets in, where it goes, and the one thing that gives it away. Learn the story, then test it four ways. Pick which lectures to include on any mode's start screen.</p>
+  <div class="hero">
+  <button class="mode" data-m="learn"><img src="${IM('ameba')}" alt=""><b>Learn first</b>New to a topic? A short primer, then a few cards at a time with a quick check.</button>
+  <button class="mode" data-m="one"><img src="${IM('egg_pinworm')}" alt=""><b>One-liners</b>Story or patient in, organism out.</button>
+  <button class="mode" data-m="pic"><img src="${IM('schisto_haem')}" alt=""><b>Pictures</b>Name the egg, stain, smear or rash.</button>
+  <button class="mode" data-m="tx"><img src="${IM('fal_gam')}" alt=""><b>Treatment</b>Drug by organism and by group.</button>
+  <button class="mode" data-m="mix"><img src="${IM('egg_trichuris')}" alt=""><b>Mixed</b>Identify, then treat, route or test.</button>
+  </div>
+  <p class="meta">${O.length} organisms, diseases and drugs across ${GROUPS.length} groups. Correct answers are marked in blue and wrong picks in gold, always with a label. Every answer is logged in this browser, and anything you miss shows up under Weak areas.</p>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go(b.dataset.m));bindResume();
+  const dq=$('#dq');if(dq)dq.onclick=()=>start('weak',dueIds());
+}
+// ---------- learn first: a primer, then a few cards at a time with a quick check ----------
+const LEARNINFO=['Learn first',''];
+const WORMRULE=`<h3>The worm drug rule</h3><p>Flukes and gut tapeworms get <b>praziquantel</b>. Roundworms (and tapeworm cysts) get <b>albendazole</b>. Then learn the exceptions, because they are what gets tested:</p>
+<div class="tw"><table><tr><th>Exception</th><th>Drug</th><th>Why it stands out</th></tr>
+<tr><td>Fasciola hepatica (sheep liver fluke)</td><td>Triclabendazole</td><td>The one fluke praziquantel does not kill</td></tr>
+<tr><td>Strongyloides</td><td>Ivermectin</td><td>A roundworm, but not albendazole</td></tr>
+<tr><td>Onchocerca (river blindness)</td><td>Ivermectin + doxycycline</td><td>Doxycycline kills the Wolbachia bacteria the adult worm needs</td></tr>
+<tr><td>Wuchereria, Brugia, Loa loa (blood filaria)</td><td>DEC</td><td>Avoid DEC where Onchocerca is common</td></tr>
+<tr><td>Brain cysts of Taenia solium</td><td>Steroids + albendazole</td><td>Steroids first, the dying cysts inflame the brain</td></tr>
+<tr><td>Echinococcus hydatid cyst</td><td>Surgery + albendazole</td><td>Rupture causes anaphylaxis</td></tr>
+<tr><td>Microsporidia (not a worm at all)</td><td>Albendazole</td><td>The protozoan-like fungus treated with a worm drug</td></tr></table></div>`;
+const GLOSS=`<h3>Words you will see</h3><dl class="gl">
+<dt>Cyst / oocyst</dt><dd>The tough form that survives outside the body and is swallowed</dd>
+<dt>Trophozoite</dt><dd>The active, feeding form inside the body</dd>
+<dt>Hypnozoite</dt><dd>A sleeping malaria form in the liver (vivax, ovale), the reason it relapses</dd>
+<dt>Gametocyte</dt><dd>The sexual blood form a mosquito picks up</dd>
+<dt>Amastigote</dt><dd>The small form of Leishmania living inside macrophages</dd>
+<dt>Definitive host</dt><dd>Where the adult worm lives and reproduces</dd>
+<dt>Intermediate host</dt><dd>Where only the larval stage lives (pig, cow, sheep, snail)</dd>
+<dt>Cercariae</dt><dd>Fluke larvae that leave the snail and swim (Schistosoma drills through skin)</dd>
+<dt>Proglottid</dt><dd>A segment of a tapeworm, full of eggs</dd>
+<dt>Scolex</dt><dd>The tapeworm's head; on imaging, the dot inside a brain cyst</dd>
+<dt>Microfilariae</dt><dd>Baby filarial worms in the blood or skin</dd>
+<dt>Larva migrans</dt><dd>Larvae of an animal worm wandering in a human they cannot grow up in</dd>
+<dt>Eosinophilia</dt><dd>High eosinophils: think of a worm moving through tissue</dd></dl>`;
+const PRIMER={
+'Protozoa':`<h3>Protozoa in one screen</h3><p>Single-celled parasites. Sort them by where they live: the <b>gut</b> (swallowed cysts), the <b>blood</b> (a bite), or <b>free-living</b> amebas in water.</p>
+<h3>Acid-fast stool protozoa: a size ladder</h3><div class="tw"><table><tr><th>Size</th><th>Organism</th><th>Clue</th><th>Treatment</th></tr>
+<tr><td>1-2 µm</td><td>Microsporidia</td><td>Chronic diarrhea in AIDS</td><td>Albendazole</td></tr>
+<tr><td>4-7 µm</td><td>Cryptosporidium</td><td>Pools, survives chlorine</td><td>Supportive; nitazoxanide if immunocompromised</td></tr>
+<tr><td>8-10 µm</td><td>Cyclospora</td><td>Imported berries, basil, lettuce</td><td>TMP-SMX</td></tr>
+<tr><td>20-30 µm</td><td>Cystoisospora</td><td>Biggest, oval; can raise eosinophils</td><td>TMP-SMX</td></tr></table></div>
+<h3>Malaria species side by side</h3><div class="tw"><table><tr><th></th><th>falciparum</th><th>vivax / ovale</th><th>malariae</th></tr>
+<tr><td>Hallmark</td><td>Deadliest; clogs small vessels (brain)</td><td>Relapses months later (liver hypnozoites)</td><td>Mildest; longest incubation; nephrotic syndrome</td></tr>
+<tr><td>Red cells</td><td>Any age; several rings in one cell</td><td>Young, enlarged cells; Schüffner dots</td><td>Band forms, rosette schizonts</td></tr>
+<tr><td>Other clue</td><td>Banana-shaped gametocytes</td><td>Fever every 48 hours; vivax uses Duffy</td><td>Fever every 72 hours</td></tr>
+<tr><td>Treatment</td><td>Artemether-lumefantrine or atovaquone-proguanil; IV artesunate if severe</td><td>Chloroquine, then primaquine or tafenoquine (check G6PD first)</td><td>Chloroquine</td></tr></table></div>
+<h3>Blood smear look-alikes</h3><p><b>Babesia</b> also sits in red cells, but comes from the deer tick and forms a <b>Maltese cross</b>; treat with atovaquone + azithromycin. <b>Leishmania</b> lives inside <b>macrophages</b> (sand fly). <b>Trypanosomes</b> swim free in the blood (kissing bug: T. cruzi; tsetse fly: T. brucei).</p>
+<h3>Gut protozoa</h3><p><b>Entamoeba</b> invades: bloody diarrhea and a liver abscess, metronidazole then paromomycin. <b>Giardia</b> does not invade: greasy, floating diarrhea after a camping trip, metronidazole or tinidazole.</p>
+<h3>Free-living amebas</h3><p><b>Naegleria</b>: warm freshwater up the nose, through the cribriform plate, fatal within days. <b>Acanthamoeba</b>: contact lens keratitis, or slow encephalitis if immunocompromised.</p>${GLOSS}`,
+'Flukes':`<h3>Flukes in one screen</h3><p>Flat worms with a snail in their life cycle. Ask: <b>where does the adult live?</b> Blood (Schistosoma, through the skin in freshwater), bile ducts (Clonorchis from raw fish, Fasciola from water plants), lungs (Paragonimus from raw crab), or gut (Fasciolopsis from water plants).</p>
+<div class="tw"><table><tr><th>Fluke</th><th>Got it from</th><th>Lives in</th><th>Watch for</th></tr>
+<tr><td>Schistosoma</td><td>Skin in freshwater with snails</td><td>Veins of bladder or gut</td><td>Blood in urine, portal hypertension; spined eggs</td></tr>
+<tr><td>Clonorchis</td><td>Undercooked freshwater fish</td><td>Bile ducts</td><td>Cholangiocarcinoma</td></tr>
+<tr><td>Fasciola hepatica</td><td>Water plants</td><td>Liver, then bile ducts</td><td>Treated with triclabendazole</td></tr>
+<tr><td>Paragonimus</td><td>Raw crab or crayfish</td><td>Lungs</td><td>Coughing blood, mistaken for TB</td></tr>
+<tr><td>Fasciolopsis buski</td><td>Water plants (Asia)</td><td>Small bowel</td><td>Largest gut fluke; eggs look like Fasciola</td></tr></table></div>${WORMRULE}${GLOSS}`,
+'Tapeworms':`<h3>Tapeworms in one screen</h3><p>Eat the <b>larvae</b> in meat and you get the adult worm in your gut (mild). Swallow the <b>eggs</b> and you get larval cysts in your tissues (dangerous).</p>
+<div class="tw"><table><tr><th>Tapeworm</th><th>Source</th><th>What it does</th></tr>
+<tr><td>Taenia solium (pork)</td><td>Pork larvae: gut worm. Eggs from human feces: brain cysts</td><td>Neurocysticercosis, seizures</td></tr>
+<tr><td>Taenia saginata (beef)</td><td>Undercooked beef</td><td>Mild; never cysts</td></tr>
+<tr><td>Diphyllobothrium (fish)</td><td>Raw fish from cold lakes</td><td>B12 deficiency, megaloblastic anemia</td></tr>
+<tr><td>Echinococcus (dog)</td><td>Eggs from dog feces</td><td>Hydatid cyst in liver or lung; rupture means anaphylaxis</td></tr></table></div>${WORMRULE}${GLOSS}`,
+'Roundworms':`<h3>Roundworms in one screen</h3><p>Sort them by <b>how they get in</b>: swallowed eggs (pinworm, Ascaris, whipworm, Toxocara, Baylisascaris), larvae through <b>bare skin</b> (hookworm, Strongyloides), eaten in <b>meat or snails</b> (Trichinella, rat lungworm), or a <b>bite</b> (the filaria).</p>
+<div class="tw"><table><tr><th>Clue</th><th>Worm</th></tr>
+<tr><td>Itchy bottom at night, tape test</td><td>Pinworm</td></tr>
+<tr><td>Cough and wheeze, then bowel blockage in a child</td><td>Ascaris</td></tr>
+<tr><td>Rectal prolapse, bloody diarrhea</td><td>Whipworm</td></tr>
+<tr><td>Iron-deficiency anemia, barefoot</td><td>Hookworm</td></tr>
+<tr><td>Steroids given, then sepsis and meningitis</td><td>Strongyloides</td></tr>
+<tr><td>Muscle pain, swollen eyelids, bear meat</td><td>Trichinella</td></tr>
+<tr><td>Eosinophilic meningitis after snails or slugs</td><td>Rat lungworm</td></tr>
+<tr><td>Toddler eating dirt, huge eosinophilia, one eye</td><td>Toxocara</td></tr>
+<tr><td>Elephantiasis, night smear</td><td>Wuchereria / Brugia</td></tr>
+<tr><td>Worm crossing the eye, day smear</td><td>Loa loa</td></tr>
+<tr><td>Itchy skin, blindness, black fly near rivers</td><td>Onchocerca</td></tr></table></div>${WORMRULE}${GLOSS}`,
+'Tick and mosquito bacteria and viruses':`<h3>Ticks and mosquitoes in one screen</h3><p>Learn it as a map: <b>which bug bit them, and where</b>. Almost every tick bacterium is treated with <b>doxycycline</b>; the mosquito viruses get supportive care.</p>
+<div class="tw"><table><tr><th>Vector</th><th>Disease</th><th>Clue</th></tr>
+<tr><td>Ixodes (deer) tick</td><td>Lyme, anaplasmosis, Babesia</td><td>Bull's-eye rash; morulae in neutrophils; Maltese cross in red cells</td></tr>
+<tr><td>Dermacentor (dog) tick</td><td>Rocky Mountain spotted fever</td><td>Rash from wrists and ankles inward to palms and soles; treat right away</td></tr>
+<tr><td>Lone Star tick</td><td>Ehrlichiosis</td><td>Morulae in monocytes, Southeast</td></tr>
+<tr><td>Mites from rodents</td><td>Rickettsialpox</td><td>Black eschar, then blisters</td></tr>
+<tr><td>Culex mosquito</td><td>West Nile</td><td>Older adult, encephalitis with flaccid paralysis</td></tr>
+<tr><td>Mosquito near swamps</td><td>Eastern equine encephalitis</td><td>Rare but the deadliest</td></tr>
+<tr><td>Aedes mosquito</td><td>Yellow fever</td><td>Fever, a break, then jaundice and bleeding; live vaccine</td></tr></table></div>`,
+'Antiretrovirals':`<h3>Antiretrovirals in one screen</h3><p>A regimen is usually <b>two NRTIs</b> (the backbone) plus <b>one anchor drug</b> from another class, most often an integrase inhibitor. Learn each class by where it hits the HIV life cycle, then learn the one side effect that names each drug.</p>
+<div class="tw"><table><tr><th>Class</th><th>Blocks</th><th>Drugs</th><th>Class or signature effects</th></tr>
+<tr><td>Entry inhibitors</td><td>Attachment, coreceptor, fusion</td><td>Maraviroc (CCR5, tropism test first), enfuvirtide, ibalizumab, fostemsavir</td><td>Maraviroc liver toxicity; enfuvirtide injection site nodules</td></tr>
+<tr><td>NRTI</td><td>Reverse transcriptase (nucleoside analog)</td><td>Tenofovir (TDF, TAF), lamivudine, emtricitabine, abacavir, zidovudine</td><td>Mitochondrial toxicity (lactic acidosis), worst with didanosine and stavudine</td></tr>
+<tr><td>NNRTI</td><td>Reverse transcriptase at a separate site</td><td>Efavirenz, rilpivirine, doravirine</td><td>Rash; efavirenz vivid dreams and depression</td></tr>
+<tr><td>INSTI</td><td>Integrase</td><td>Bictegravir, dolutegravir, cabotegravir, raltegravir, elvitegravir</td><td>Weight gain; bind calcium, magnesium, antacids</td></tr>
+<tr><td>PI</td><td>Protease (late step)</td><td>Darunavir, atazanavir, lopinavir</td><td>Always boosted; lipids; CYP3A4 interactions</td></tr>
+<tr><td>Boosters</td><td>CYP3A4 (raise drug levels)</td><td>Ritonavir, cobicistat</td><td>Drug interactions; cobicistat raises creatinine without lowering GFR</td></tr>
+<tr><td>Capsid inhibitor</td><td>Capsid</td><td>Lenacapavir</td><td>For multidrug-resistant HIV</td></tr></table></div>
+<h3>The one-liners that get tested</h3><div class="tw"><table><tr><th>Drug</th><th>Remember</th></tr>
+<tr><td>Abacavir</td><td>Test HLA-B*5701 first (hypersensitivity)</td></tr>
+<tr><td>Zidovudine</td><td>Macrocytic anemia; given to prevent mother-to-child spread</td></tr>
+<tr><td>TDF vs TAF</td><td>TDF hurts kidney and bone; TAF raises lipids</td></tr>
+<tr><td>Lamivudine, emtricitabine, tenofovir</td><td>Also treat hepatitis B: stopping them can flare it</td></tr>
+<tr><td>Efavirenz</td><td>Neuropsychiatric effects, false-positive drug screens</td></tr>
+<tr><td>Atazanavir</td><td>Harmless bilirubin rise, kidney stones</td></tr>
+<tr><td>Cobicistat, dolutegravir, bictegravir</td><td>Creatinine rises a little without a real drop in kidney function</td></tr></table></div>`};
+function learn(){
+  const L=S.learn||(S.learn={g:null,pos:0});
+  if(!L.g||!GROUPS.includes(L.g)){
+    const prim=Object.keys(PRIMER);
+    app.innerHTML=`${resumeBox()}<h2 style="font-size:28px;margin-bottom:6px">Learn first</h2><p>Seeing a topic for the first time? Pick one group. You get a one-screen primer, then the entries four at a time, each followed by a short check with three choices from the same group. Parasites and antiretrovirals have the fullest primers.</p>
+    ${SECS.map(([sec,gs])=>`<div class="sec"><h3>${esc(sec)}</h3><div class="bar">${gs.map(g=>`<button class="chip" data-lg="${esc(g)}">${esc(g)} <span class="meta">${O.filter(o=>o.g===g).length}${prim.includes(g)?' · primer':''}</span></button>`).join('')}</div></div>`).join('')}`;
+    app.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{S.learn={g:b.dataset.lg,pos:0};saveS();learn();window.scrollTo(0,0)});bindResume();return}
+  const items=O.filter(o=>o.g===L.g);const batch=items.slice(L.pos,L.pos+4);const end=L.pos+4>=items.length;
+  app.innerHTML=`<div class="bar"><button class="btn alt sm" id="lback">All groups</button><span class="meta">${esc(L.g)}: cards ${L.pos+1}-${Math.min(L.pos+4,items.length)} of ${items.length}</span></div>
+  ${L.pos===0&&PRIMER[L.g]?`<div class="primer">${PRIMER[L.g]}</div>`:''}
+  ${L.pos===0?'<p>Now the entries. Read these four, then check yourself.</p>':''}
+  ${batch.map(itemCard).join('')}
+  <div class="bar" style="margin-top:12px"><button class="btn" id="lq">Check these ${batch.length}</button>${!end?'<button class="btn alt" id="lskip">Skip to the next 4</button>':''}${L.pos>0?'<button class="btn alt sm" id="lprev">Back 4</button>':''}</div>`;
+  bindCards(app);
+  $('#lback').onclick=()=>{S.learn={g:null,pos:0};saveS();learn()};
+  const sk=$('#lskip');if(sk)sk.onclick=()=>{L.pos+=4;saveS();learn();window.scrollTo(0,0)};
+  const pv=$('#lprev');if(pv)pv.onclick=()=>{L.pos=Math.max(0,L.pos-4);saveS();learn();window.scrollTo(0,0)};
+  $('#lq').onclick=()=>{
+    // first-time check: the one-liner, three choices from the same group, then the same four again shuffled
+    const mk=o=>fresh({k:o.id,ans:o,f:'one',stem:mask(o,o.l[0]),lead:isDrug(o)?'Which drug is this?':'Which one is this?',ch:orgChoices(o,3)});
+    const qs=[...shuf(batch).map(mk),...(batch.length>1?shuf(batch).map(mk):[])];
+    R={mode:'learn',keys:null,qs,i:0,right:0,missed:[],unique:batch.length,answered:false};saveR();show()};
+}
+// ---------- study list with search ----------
+let Q='';
+const hay=o=>[o.n,o.g,...o.l,...factRows(o).map(r=>r[1])].filter(Boolean).join(' | ').toLowerCase();
+function hl(s){s=esc(s);const t=Q.split(/\s+/).filter(Boolean).map(x=>esc(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!t.length)return s;return s.replace(new RegExp('('+t.join('|')+')','gi'),'<mark>$1</mark>')}
+function itemCard(o){
+  return `<div class="bi"><h3>${hl(o.n)} <span class="gtag">${esc(o.g)}</span></h3><div class="bow">${hl(o.l[0])}</div>${factsHtml(o,hl)}
+  ${o.img&&o.img.length?`<div class="thumbs">${o.img.map(im=>`<figure><img src="${IM(im[0])}" alt="" data-cap="${esc(im[1])}" loading="lazy"><figcaption>${esc(im[1])}</figcaption></figure>`).join('')}</div>`:''}
+  <p class="meta">Slides: ${o.src.map(r=>`<a href="#" data-s="${esc(r)}">${esc(slideLabel(r))}</a>`).join(' · ')}</p></div>`;
+}
+function bindCards(root){
+  root.querySelectorAll('.thumbs img').forEach(im=>im.onclick=()=>lb(im.src,im.dataset.cap));
+  root.querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();lb(SL(a.dataset.s),slideLabel(a.dataset.s))});
+}
+function list(){
+  app.innerHTML=`<p>Every organism, disease and drug with its one-liner, pictures, treatment and slides. Search by name or by any clue: a food, an animal, a rash, a drug, a stain.</p>
+  <input class="search" id="q" type="search" placeholder="Search, e.g. raccoon, raw fish, painless ulcer, doxycycline" value="${esc(Q)}" aria-label="Search the study list">
+  <details style="margin:10px 0" id="gf"><summary class="meta" style="cursor:pointer;min-height:32px">Filter by group (${S.groups.length} of ${GROUPS.length} on)</summary>${groupChips(null)}</details>
+  <p class="meta" id="qn"></p><div id="res"></div>`;
+  const q=$('#q');
+  q.oninput=()=>{Q=q.value.trim();render()};
+  bindGroups(()=>{list();$('#gf').open=true});
+  render();
+  function render(){
+    const terms=Q.toLowerCase().split(/\s+/).filter(Boolean);
+    // a search looks in every group, so a filter left on from a quiz never hides a match
+    const base=terms.length?O:active();
+    const hits=base.filter(o=>{const h=hay(o);return terms.every(t=>h.includes(t))});
+    const score=o=>terms.reduce((a,t)=>a+(o.n.toLowerCase().includes(t)?4:0)+(o.l[0].toLowerCase().includes(t)?2:0),0);
+    $('#qn').textContent=Q?`${hits.length} match${hits.length===1?'':'es'} across every group`:`${hits.length} entries`;
+    if(terms.length){const res=$('#res');res.innerHTML=hits.length?hits.sort((a,b)=>score(b)-score(a)).map(itemCard).join(''):'<div class="empty">Nothing matches. Try one word.</div>';bindCards(res);return}
+    const res=$('#res');
+    if(!hits.length){res.innerHTML='<div class="empty">Nothing matches. Try one word, or turn more groups on.</div>';return}
+    res.innerHTML=SECS.map(([sec,gs])=>{const hs=hits.filter(o=>gs.includes(o.g));if(!hs.length)return '';
+      return `<section class="browse"><h2>${esc(sec)}</h2>${gs.map(g=>{const x=hs.filter(o=>o.g===g);return x.length?`<h3 class="meta" style="margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em">${esc(g)}</h3>`+x.map(itemCard).join(''):''}).join('')}</section>`}).join('');
+    bindCards(res);
+  }
+}
+// ---------- weak areas ----------
+function weak(){
+  const keys=Object.keys(ST);
+  if(!keys.length){app.innerHTML='<h2 style="font-size:28px;margin-bottom:10px">Weak areas</h2><div class="empty">Nothing logged yet. Every question you answer is tracked here. Anything you miss comes back for review today, then after 1, 3 and 7 days, and clears once you get it right on three separate days.</div>';return}
+  const byG={};
+  for(const k of keys){const g=groupOf(k);const r=ST[k];const b=byG[g]||(byG[g]={n:0,m:0,weak:[],missed:[]});b.n+=r.n;b.m+=r.m;if(r.m)b.missed.push(k);if(isWeak(k))b.weak.push(k)}
+  const gs=Object.entries(byG).filter(([g,b])=>b.m>0).sort((a,b)=>b[1].weak.length-a[1].weak.length||(b[1].m/b[1].n)-(a[1].m/a[1].n));
+  const w=weakIds(),du=dueIds();
+  app.innerHTML=`<h2 style="font-size:28px;margin-bottom:6px">Weak areas</h2>
+  <p>Everything you have missed, by group, worst first. A miss comes back today, then after 1, 3 and 7 days, in the same kind of question you missed. Getting it right on three separate days clears it; right answers before it is due do not count.</p>
+  <div class="bar"><button class="btn" id="qd" ${du.length?'':'disabled'}>Review what is due today (${du.length})</button><button class="btn alt" id="qw" ${w.length?'':'disabled'}>Quiz every weak item (${w.length})</button><button class="btn alt sm" id="rs">Reset the log</button></div>
+  <div id="rsc"></div>
+  ${gs.length?gs.map(([g,b],i)=>`<div class="wrow"><div><b>${esc(g)}</b><div class="meta">${b.weak.length} still weak (${b.weak.filter(isDue).length} due today) · missed ${b.m} of ${b.n} answers (${Math.round(100*b.m/b.n)}%)</div></div>
+   <div>${b.weak.length?`<button class="btn sm" data-qg="${i}">Quiz these</button> `:''}<button class="btn alt sm" data-sg="${i}" aria-expanded="false">Review</button></div>
+   <div class="wbar"><i style="width:${Math.round(100*b.m/b.n)}%"></i></div><div style="grid-column:1/-1" id="rv${i}" hidden></div></div>`).join(''):'<div class="empty">No misses logged. Nice.</div>'}`;
+  $('#qw').onclick=()=>start('weak',w);$('#qd').onclick=()=>start('weak',du);
+  $('#rs').onclick=()=>{$('#rsc').innerHTML=`<div class="cross">Clear every logged answer and weak area in this browser? <button class="btn sm" id="rsy">Yes, clear it</button> <button class="btn alt sm" id="rsn">Keep it</button></div>`;
+    $('#rsy').onclick=()=>{ST={};saveST();weak()};$('#rsn').onclick=()=>$('#rsc').innerHTML=''};
+  app.querySelectorAll('[data-qg]').forEach(b=>b.onclick=()=>start('weak',gs[+b.dataset.qg][1].weak));
+  app.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{const [g,bb]=gs[+b.dataset.sg];const box=$('#rv'+b.dataset.sg);const open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);
+    if(open&&!box.innerHTML){const ks=bb.weak.length?bb.weak:bb.missed;
+      box.innerHTML=ks.map(k=>{if(OB[k])return itemCard(OB[k]);const gd=GDRUG.find(x=>x.id===k);if(gd)return `<div class="bi"><h3>${esc(gd.q)}</h3><div class="bow"><b>${esc(gd.a)}:</b> ${esc(gd.why)}</div></div>`;
+        const h=HARD.find(x=>x.id===k);if(h)return `<div class="bi"><h3>${esc(h.q)}</h3><div class="bow"><b>${esc(h.c[h.a][0])}:</b> ${esc(h.why)}</div></div>`;return ''}).join('');bindCards(box)}});
+}
+function lb(src,cap){$('#lbi').src=src;$('#lbc').textContent=cap;$('#lb').classList.add('on');$('#lbx').focus()}
+$('#lbx').onclick=()=>$('#lb').classList.remove('on');
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on');
+  if(e.target.tagName==='INPUT')return;
+  if(R&&!$('#lb').classList.contains('on')&&/^[1-5]$/.test(e.key)){const b=app.querySelector(`#ch button[data-i="${+e.key-1}"]`);if(b&&!b.disabled&&!$('#ch').hidden)b.click()}});
+let PAGE='home';
+function go(v){
+  R=null;PAGE=v;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(v==='home')home();else if(v==='list')list();else if(v==='weak')weak();else if(v==='learn')learn();else intro(v);
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+weakCount();go('home');
+}
+</script>
+</body></html>
