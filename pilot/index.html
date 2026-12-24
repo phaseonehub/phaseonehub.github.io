@@ -36,16 +36,20 @@ textarea{width:100%;min-height:92px;font:inherit;color:inherit;padding:12px 14px
 const U='https://cxooszmbqabouhlgtmmk.supabase.co/rest/v1/pilot_feedback',K='sb_publishable_rrvOvF_953x8g--mlIEYIw_dlRi9BUE',PILOT='heme-2026-12';
 let mem={};const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return mem[k]||null}},wr=(k,v)=>{mem[k]=v;try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const uuid=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16));
-let S=rd('hub-pilot');if(!S||S.p!==PILOT||!S.id)S={p:PILOT,id:uuid(),at:'start',done:[]};
+/* One link per lesson, sent to one person at a time: pilot/?t=<lesson id> (Caleb, Dec 23, 2026). A new link on the same phone starts fresh
+   and keeps the same random tester id. No ?t: carry on with the lesson already started here, or the anemia one. */
+const TASKS={"acute-leukemia": "Acute leukemia: stuck at the blast", "anemia-intro": "What anemia is and how to work it up", "anticoagulants": "Drugs that thin, bust and build clots", "blood-banking": "Blood banking: matching blood and handling reactions", "cancer-genes": "Cancer genes: oncogenes, tumor suppressors and how they break", "chemotherapy": "How chemotherapy kills cancer cells", "coagulation": "Bleeding disorders and the clotting factors", "growth-factors": "Growth factor drugs: telling the marrow what to make", "hemoglobinopathies": "Hemoglobinopathies and thalassemias", "hemolytic-anemias": "Hemolytic anemias: when red cells die early", "lymphoma-drugs": "Targeted drugs: hit the one thing the cancer depends on", "lymphoma": "Lymphomas: sorted by where the B or T cell got stuck", "mpn": "Myeloproliferative neoplasms: too much of a good thing", "neoplasia-basics": "Neoplasia: what a tumor is, how it behaves and how it is named", "nutritional-anemias": "Iron, B12 and folate: the nutritional anemias", "paraneoplasia": "Paraneoplastic syndromes", "plasma-cell": "Plasma cell disorders: from MGUS to myeloma, amyloid and Waldenstrom", "platelets": "Platelet disorders", "rbc-structure": "How a red cell is built and how it works", "stem-cell-disorders": "Stem cell disorders: when the root of the tree goes wrong", "thrombophilia": "Thrombophilia: why some people clot too much", "tumor-immunology": "Tumor immunology and the new cancer drugs", "wbc-benign": "White cells that are too many, too few, or not working"},ask=(location.search.match(/[?&]t=([a-z-]+)/)||[])[1],old=rd('hub-pilot'),own=x=>Object.prototype.hasOwnProperty.call(TASKS,x||'');
+const TK=own(ask)?ask:old&&own(old.t)?old.t:'anemia-intro',TITLE=TASKS[TK];
+let S=old&&old.p===PILOT&&old.id&&old.t===TK?old:{p:PILOT,id:old&&old.id||uuid(),t:TK,at:'start',done:[]};
 if(/[?&]ev=1\b/.test(location.search))S.ev=1;
 const TEST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!S.ev; // local copies never send unless opened with ?ev=1
 const save=()=>wr('hub-pilot',S);
 const dev=/iPad|Tablet/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)?'tablet':/Mobi|Android|iPhone/i.test(navigator.userAgent)?'phone':'computer';
 const B='../bloodlines/';
 const PARTS={
- lesson:{n:1,h:'Do one lesson',p:'Go through “What anemia is and how to work it up.” It is ten short screens. Stop whenever you would normally stop.',b:'Open the lesson',u:B+'#/learn/anemia-intro'},
+ lesson:{n:1,h:'Do one lesson',p:'Go through “'+TITLE+'.” It is about ten short screens. Stop whenever you would normally stop.',b:'Open the lesson',u:B+'#/learn/'+TK},
  game:{n:2,h:'Play one game',p:'Pick whichever one looks good to you. One chapter or one patient is plenty.',games:[['Red cell','Leave the marrow and survive the trip.','redcell','#p=redcell'],['Stem cell','See what goes wrong at the root of the family tree.','stemcell','#p=stemcell'],['Clot or bleed','Keep a patient between clotting and bleeding.','balance','#m=balance'],['Consult','Work up a patient on a small lab budget.','consult','#m=consult']]},
- quick:{n:3,h:'Try a quick check',p:'These are fast questions on the anemia lesson you just saw. Do ten or so, or stop when you have had enough.',b:'Start the questions',u:B+'#/quick?t=anemia-intro&go=1'}};
+ quick:{n:3,h:'Try a quick check',p:'These are fast questions on the lesson you just saw. Do ten or so, or stop when you have had enough.',b:'Start the questions',u:B+'#/quick?t='+TK+'&go=1'}};
 const T=(k,q,ph)=>({k,q,text:1,ph:ph||''}),Q=(k,q,o,x)=>Object.assign({k,q,o},x||{});
 const ASK={
  start:[Q('type','Which sounds most like you when you study?',['I want to really learn it','I already have my resources and want a different angle','I want something light when I am tired','I mostly cram before the exam'],{col:1})],
@@ -64,7 +68,7 @@ async function flush(){ if(busy)return;busy=true;
     if(!TEST){const r=await fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(q[0])});if(!r.ok)throw r.status}
     const now=rd('hub-pilot-q')||[];now.shift();wr('hub-pilot-q',now.length?now:null)}}catch(e){}
   busy=false;note()}
-function send(step,answers,secs){const q=rd('hub-pilot-q')||[];q.push({pilot:PILOT,tester:S.id,step,answers,secs:secs==null?null:Math.min(86400,Math.max(0,Math.round(secs))),device:dev});wr('hub-pilot-q',q);return flush()}
+function send(step,answers,secs){const q=rd('hub-pilot-q')||[];q.push({pilot:PILOT,tester:S.id,task:TK,step,answers,secs:secs==null?null:Math.min(86400,Math.max(0,Math.round(secs))),device:dev});wr('hub-pilot-q',q);return flush()}
 function note(){const n=document.getElementById('sent');if(!n)return;const left=(rd('hub-pilot-q')||[]).length;
   n.textContent=left?'Your answers have not gone through yet. Check your connection, then tap Try again.':'Your answers are in.';document.getElementById('retry').hidden=!left}
 const steps={thanks:'Done',start:'',end:'Last questions'};
@@ -81,10 +85,10 @@ function form(step,head,btn,extra){show(`${head}<form id="f">${ASK[step].map(fie
     if(PARTS[step]){Object.assign(a,seen(step))}
     const secs=PARTS[step]&&S.t0?((S.t1||Date.now())-S.t0)/1000:null;next(step,a,secs)}}
 /* what the site itself already saved, so "did you finish" does not rest on memory */
-function seen(step){const o={};try{if(step==='lesson'){const l=(rd('ho-learned')||{})['anemia-intro'],p=(rd('ho-step')||{})['anemia-intro'];o._site=l?'finished':p?'stopped at screen '+(p.i+1):'not started'}if(step==='game'&&S.game)o.game=S.game;if(S.left)o._last=S.left}catch(e){}return o}
+function seen(step){const o={};try{if(step==='lesson'){const l=(rd('ho-learned')||{})[TK],p=(rd('ho-step')||{})[TK];o._site=l?'finished':p?'stopped at screen '+(p.i+1):'not started'}if(step==='game'&&S.game)o.game=S.game;if(S.left)o._last=S.left}catch(e){}return o}
 function next(step,a,secs){if(S.draft)delete S.draft[step];S.done.push(step);S.at=NEXT[step];S.open=false;S.t0=S.t1=S.left=S.game=null;save();send(step,a,secs);render()}
 function render(){const s=S.at,P=PARTS[s];
-  if(s==='start')return form('start',`<h1>Help test the Heme/Onc site</h1><p>You will do one lesson, then some quick questions on it. After each one, tell us how it went. It takes about 10 minutes.</p><p>You have not had Heme/Onc yet, so wrong answers are fine. We are testing the site, not you.</p><p class="mut">Your answers are anonymous and only used to improve the site.</p>`,'Start');
+  if(s==='start')return form('start',`<h1>Help test the Heme/Onc site</h1><p>You will do one lesson, “${TITLE},” then some quick questions on it. After each one, tell us how it went. It takes about 10 minutes.</p><p>You have not had Heme/Onc yet, so wrong answers are fine. We are testing the site, not you.</p><p class="mut">Your answers are anonymous and only used to improve the site.</p>`,'Start');
   if(P&&!S.open){const links=P.games?`<div class="games">${P.games.map(g=>`<a href="${B}play.html${g[3]}" data-g="${g[2]}"><b>${g[0]}</b><span>${g[1]}</span></a>`).join('')}</div>`:`<a class="go" href="${P.u}">${P.b}</a>`;
     show(`<h1>${P.h}</h1><p>${P.p}</p><p>When you are done, tap <b>Give feedback</b> at the top of the page to come back here.</p>${links}<div class="row"><button class="lnk" id="skip">Skip this part</button></div>`,true);
     m.querySelectorAll('a').forEach(a=>a.onclick=()=>{S.open=true;S.label='Pilot, part '+P.n+' of '+ORDER.length;S.t0=Date.now();S.t1=null;S.game=a.dataset.g||null;S.back=a.getAttribute('href');save()});
