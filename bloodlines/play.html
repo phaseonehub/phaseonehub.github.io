@@ -339,8 +339,14 @@ body.picker .hud .hitem:not(:last-child){display:none}body.story .hitem:has(#mla
   if(!S||!S.open||!S.t0||Date.now()-S.t0>108e5||!b)return;
   if(!S.label)return;
   b.classList.add('pilot');b.innerHTML='<span></span><button type="button">Give feedback</button>';b.firstChild.textContent=S.label;
-  b.querySelector('button').onclick=function(){try{S=JSON.parse(localStorage.getItem('hub-pilot'));S.t1=Date.now();S.left=(location.pathname.split('/').pop()+location.hash).slice(0,80);localStorage.setItem('hub-pilot',JSON.stringify(S))}catch(e){}
-    location.href='../pilot/'}
+  var go=b.querySelector('button').onclick=function(){try{S=JSON.parse(localStorage.getItem('hub-pilot'));S.t1=Date.now();S.left=(location.pathname.split('/').pop()+location.hash).slice(0,80);localStorage.setItem('hub-pilot',JSON.stringify(S))}catch(e){}
+    location.href='../pilot/'};
+  /* finish screens: feedback becomes the main button; ways out of the pilot (a game, the next lesson) step aside */
+  new MutationObserver(function(){var c=document.querySelector('.fin .cta');if(!c||c.querySelector('.pilotgo'))return;
+    c.querySelectorAll('a[href^="play.html"],a[href^="#/learn/"]').forEach(function(a){a.remove()});
+    c.querySelectorAll('.bigbtn').forEach(function(x){x.className='ghost'});
+    var g=document.createElement('button');g.type='button';g.className='bigbtn pilotgo';g.style.flex='1 1 100%';g.textContent='Give feedback';g.onclick=go;c.insertBefore(g,c.firstChild)
+  }).observe(document.documentElement,{childList:true,subtree:true});
 }catch(e){}})();
 </script>
 <header>
