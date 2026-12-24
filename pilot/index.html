@@ -90,7 +90,7 @@ function next(step,a,secs){if(S.draft)delete S.draft[step];S.done.push(step);S.a
 function render(){const s=S.at,P=PARTS[s];
   if(s==='start')return form('start',`<h1>Help test the Heme/Onc site</h1><p>You will do one lesson, “${TITLE},” then some quick questions on it. After each one, tell us how it went. It takes about 10 minutes.</p><p>You have not had Heme/Onc yet, so wrong answers are fine. We are testing the site, not you.</p><p class="mut">Your answers are anonymous and only used to improve the site.</p>`,'Start');
   if(P&&!S.open){const links=P.games?`<div class="games">${P.games.map(g=>`<a href="${B}play.html${g[3]}" data-g="${g[2]}"><b>${g[0]}</b><span>${g[1]}</span></a>`).join('')}</div>`:`<a class="go" href="${P.u}">${P.b}</a>`;
-    show(`<h1>${P.h}</h1><p>${P.p}</p><p>When you are done, tap <b>Give feedback</b> at the top of the page to come back here.</p>${links}<div class="row"><button class="lnk" id="skip">Skip this part</button></div>`,true);
+    show(`<h1>${P.h}</h1><p>${P.p}</p><p>When you finish, tap <b>Give feedback</b>. The same button is at the top of the page if you want to stop early.</p>${links}<div class="row"><button class="lnk" id="skip">Skip this part</button></div>`,true);
     m.querySelectorAll('a').forEach(a=>a.onclick=()=>{S.open=true;S.label='Pilot, part '+P.n+' of '+ORDER.length;S.t0=Date.now();S.t1=null;S.game=a.dataset.g||null;S.back=a.getAttribute('href');save()});
     document.getElementById('skip').onclick=()=>next(s,{skipped:true},null);return}
   if(P)return form(s,`<h1>${H[s][0]}</h1>`,s==='quick'?'Next':'Next part',S.back?`<a class="lnk" href="${esc(S.back)}" id="bk">Go back to it</a>`:''),document.getElementById('bk')&&(document.getElementById('bk').onclick=()=>{S.t1=null;save()});
